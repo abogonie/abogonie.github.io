@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,700;1,8..60,600&display=swap">
-<link rel="stylesheet" href="style.css?v=20261028e">
+<link rel="stylesheet" href="style.css?v=20261230b">
 </head>
 <body>
 <div class="progress" aria-hidden="true"></div>
@@ -46,12 +46,12 @@
 <h1>GAMT carriers are 1 in 430 to 1 in 720, and carrier frequency is undercounted outside Europe.</h1>
 <p class="lede">Guanidinoacetate N-methyltransferase (GAMT) turns guanidinoacetate into creatine. Without it the brain is short of creatine and guanidinoacetate builds up. GAMT deficiency was added to the US Recommended Uniform Screening Panel in 2023.</p>
 </div>
-<aside class="hero-card" aria-label="Key numbers"><div class="hs"><b>1 in 430 to 1 in 720</b><span>Carrier frequency of qualifying <span class="gene">GAMT</span> variants in All of Us, depending on how strictly variants are classified.</span></div><div class="hs"><b>2 to 5</b><span>Affected US births per year predicted from All of Us, in line with newborn screening.</span></div><div class="hs"><b>+82% to +171%</b><span>More qualifying alleles in non-European ancestry groups when variants without a prior classification are included, vs +51% in European participants.</span></div><div class="hs"><b>27.2%</b><span>Share of qualifying alleles carried by a single splice variant, <span class="gene">GAMT</span> c.327G&gt;A.</span></div></aside>
+<aside class="hero-card" aria-label="Key numbers"><div class="hs"><b>1 in 430 to 1 in 720</b><span>Carrier frequency of qualifying <span class="gene">GAMT</span> variants in All of Us, depending on how strictly variants are classified.</span></div><div class="hs"><b>1 in 740,000 to 1 in 2.1 million</b><span>Predicted birth prevalence from All of Us, consistent with newborn screening.</span></div><div class="hs"><b>+82% to +171%</b><span>More qualifying alleles in non-European ancestry groups when variants without a prior classification are included, vs +51% in European participants.</span></div><div class="hs"><b>27.2%</b><span>Share of qualifying alleles carried by a single splice variant, <span class="gene">GAMT</span> c.327G&gt;A.</span></div></aside>
   </div>
   <div class="defic rv" data-scene="gamt"><div class="strip" role="group" aria-label="Creatine pathway with this page highlighted"><span class="met">Arginine + glycine</span><i class="flow" style="--d:0s" aria-hidden="true"></i><a class="enz" href="agat.html">AGAT<small>GATM</small></a><i class="flow" style="--d:0.5s" aria-hidden="true"></i><span class="met">Guanidinoacetate<small>GAA</small></span><i class="flow" style="--d:1s" aria-hidden="true"></i><a class="enz on" href="gamt.html">GAMT<small>GAMT</small></a><i class="flow" style="--d:1.5s" aria-hidden="true"></i><span class="met">Creatine</span><i class="flow" style="--d:2s" aria-hidden="true"></i><a class="enz" href="slc6a8.html">SLC6A8<small>transporter</small></a><i class="flow" style="--d:2.5s" aria-hidden="true"></i><span class="met">Neuron</span></div></div>
 
   <section>
-    <div class="rv" style="display:grid;gap:18px"><div class="notice rv" role="note"><span aria-hidden="true">●</span><span><b>Preliminary.</b> These results come from a submitted manuscript. They have not been peer reviewed or published, and the numbers may change.</span></div></div>
+    <div class="rv" style="display:grid;gap:18px"><div class="notice rv" role="note"><span aria-hidden="true">●</span><span><b>Preprint.</b> These results are from <a href="https://www.medrxiv.org/content/10.64898/2026.12.29.26371717v1" target="_blank" rel="noopener">our medRxiv preprint</a>. It has not been peer reviewed, and the numbers may change.</span></div></div>
     <div style="height:24px"></div>
     <div class="tierbox rv">
       <h2 class="tb-title">How variants are grouped on this page</h2>
@@ -86,10 +86,12 @@
     <div class="two">
       <div class="prose rv">
         <p>Carrier estimates for GAMT deficiency have come from about 10,000 people, mostly of European ancestry. In All of Us, confirmed pathogenic variants gave the highest carrier frequency in European-ancestry participants and lower frequencies in every other group.</p>
-        <p>Much of that gap is a classification gap. Variants without a prior pathogenic classification add 51% more qualifying alleles in European participants but 82% to 171% more in the other groups. Estimates built only on known pathogenic variants therefore understate the burden outside Europe.</p>
+        <p>Much of that gap is a classification gap. Variants without a prior pathogenic classification add 51% more qualifying alleles in European participants but 82% to 171% more in the other groups. Estimates built only on known pathogenic variants therefore understate the burden outside Europe. gnomAD v4 shows the same pattern: 21% more alleles in European participants and 67% to 171% more in the other groups.</p>
       </div>
       <div class="panel rv"><h3>GAMT carrier frequency by genetic ancestry</h3><div data-chart="gamt-ancestry"></div></div>
     </div>
+    <div style="height:24px"></div>
+    <figure class="pfig rv"><div class="pf-img"><a href="img/preprint-fig4-gamt-ancestry.png" target="_blank" rel="noopener" aria-label="Open the full-size figure"><img src="img/preprint-fig4-gamt-ancestry.png" width="1507" height="1320" loading="lazy" alt="Four panels. A: GAMT carrier frequency by ancestry group with established pathogenic variants and with all three tiers, in All of Us and gnomAD v4. B: carrier frequency of each non-European group as a percentage of the European group. C: contribution of recurrent GAMT variants to alleles in the eight gnomAD v4 ancestry groups. D: predicted GAMT deficiency prevalence in each gnomAD v4 group against the newborn screening estimate."></a></div><figcaption>GAMT carrier frequency converges across genetic ancestry groups when variants without prior clinical classification are included. (A) Carrier frequency per 1,000 individuals with Tier 1 (filled) and Tier 1+2+3 (open) variants. (B) Carrier frequency of each non-European group as a percentage of the European group. (C) Contribution of each recurrent variant to the Tier 1+2+3 alleles of the eight gnomAD v4 groups. (D) Predicted prevalence in each gnomAD v4 group; the line and band are the newborn screening estimate. Figure 4 of <a href="https://www.medrxiv.org/content/10.64898/2026.12.29.26371717v1" target="_blank" rel="noopener">Bogoniewski, Longo and Lipshutz, medRxiv 2026</a>.</figcaption></figure>
   </section>
 
   <section id="newborn-screening" data-nav="Newborn screening">
@@ -98,8 +100,7 @@
       <h2>Closer to what screening finds</h2>
     </div>
     <div class="prose rv">
-      <p>Pilot newborn screening in Utah and New York found two cases among 811,310 babies. Established pathogenic variants in All of Us would predict 0.39 cases, so the two observed are 5.1 times more than expected (p = 0.059). Adding predicted damaging variants raises the expectation to 1.10 cases, so the two observed are 1.8 times more than expected (p = 0.30).</p>
-      <p class="m">Neither difference is statistically significant, but the pattern suggests that known variants alone miss part of the disease burden.</p>
+      <p>Newborn screening in Utah and New York found two affected infants among 1,080,551 newborns, an observed prevalence of 1 in 540,276. Predicted prevalence from All of Us, 0.5 to 1.4 per million births, agrees with the 0.5 to 2 per million estimated in the evidence review that supported adding GAMT deficiency to the screening panel.</p><p>With All of Us estimates, 0.52, 0.61 and 1.46 cases were expected among the screened newborns for the three groups of variants, so the two observed cases are 3.9, 3.3 and 1.4 times the expected number (p = 0.096, 0.13 and 0.43). With gnomAD v4, 1.33, 1.42 and 2.28 cases were expected (p = 0.38, 0.42 and 0.67).</p><p class="m">None of the differences is statistically significant. The pattern suggests that variants not in ClinVar or reported in patients account for part of GAMT deficiency. With only two cases, continued screening is needed to confirm the estimates.</p>
     </div>
   </section>
 
@@ -108,14 +109,14 @@
       <p class="label">Variant map</p>
       <h2>Where GAMT variants fall</h2>
     </div>
-    <div class="placeholder rv"><strong>Figure coming soon.</strong><p>The variant map will be added when the manuscript is submitted.</p></div>
+    <figure class="pfig rv"><div class="pf-img"><a href="img/preprint-gamt-variants.png" target="_blank" rel="noopener" aria-label="Open the full-size figure"><img src="img/preprint-gamt-variants.png" width="1643" height="413" loading="lazy" alt="Map of the six coding exons of GAMT showing variants reported in patients with GAMT deficiency, colored by whether they were seen in All of Us, gnomAD v4, both or neither. Forty-seven of 58 were observed."></a></div><figcaption>Variants reported in patients with GAMT deficiency on the coding exons of <em>GAMT</em>, and whether each was seen in All of Us or gnomAD v4. 47 of 58 were observed, 33 of them in both cohorts. Exons are to scale and introns are drawn at a fixed width. Figure 2C of <a href="https://www.medrxiv.org/content/10.64898/2026.12.29.26371717v1" target="_blank" rel="noopener">Bogoniewski, Longo and Lipshutz, medRxiv 2026</a>.</figcaption></figure>
   </section>
 
   <section id="lab" data-nav="In the lab" style="padding-bottom:0">
     <div class="sec-head rv">
       <p class="label">In the lab</p>
       <h2>Modeling GAMT deficiency in human neurons</h2>
-      <p>Population data tell us how often the disease should occur. The lab work asks what it does to a developing human neuron. To our knowledge, this is the first isogenic human iPSC-derived neuron model of GAMT deficiency.</p>
+      <p>Population data tell us how often the disease should occur. The lab work asks what it does to a developing human neuron. This is the first isogenic human iPSC-derived neuron model of GAMT deficiency.</p>
     </div>
   </section>
   <section id="maturation" data-nav="Maturation">
@@ -199,12 +200,12 @@
     </footer>
   </section>
 </main>
-<script src="site.js?v=20261028e" defer></script>
-<script src="subnav.js?v=20261028e" defer></script>
-<script src="popgen.js?v=20261028g" defer></script>
-<script src="maturation.js?v=20261028e" defer></script>
-<script src="species.js?v=20261028g" defer></script>
-<script src="deficiency.js?v=20261028f" defer></script>
+<script src="site.js?v=20261230b" defer></script>
+<script src="subnav.js?v=20261230b" defer></script>
+<script src="popgen.js?v=20261230b" defer></script>
+<script src="maturation.js?v=20261230b" defer></script>
+<script src="species.js?v=20261230b" defer></script>
+<script src="deficiency.js?v=20261230b" defer></script>
 <script data-goatcounter="https://abogonie.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
