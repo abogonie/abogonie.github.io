@@ -30,9 +30,9 @@
   };
   /* Carrier frequency (1 in N) by cohort; value plotted as carriers per 100,000 */
   var AGAT = {
-    "Established": { note: "Established pathogenic variants. In All of Us this predicts one affected US birth about every 470 years (1 in 1.7 billion births, at about 3.6 million births a year).", rows: [["All of Us", 20601, "14,060–30,187", 26], ["gnomAD v4", 23735, "16,986–33,165", 34], ["Combined", 22377, "17,386–28,800", 60, 1]] },
-    "+ Predicted LoF": { note: "Adding predicted loss-of-function variants. In All of Us this predicts one affected US birth about every 73 years (1 in 263 million births).", rows: [["All of Us", 8116, "6,380–10,324", 66], ["gnomAD v4", 8151, "6,696–9,922", 99], ["Combined", 8137, "6,986–9,477", 165, 1]] },
-    "+ Predicted damaging": { note: "Adding predicted damaging variants (flagged by REVEL or SpliceAI). In All of Us this predicts one affected US birth about every 35 years (1 in 127 million births).", rows: [["All of Us", 5638, "4,613–6,892", 95], ["gnomAD v4", 5933, "5,017–7,018", 136], ["Combined", 5812, "5,109–6,611", 231, 1]] }
+    "Established": { note: "Established pathogenic variants. In All of Us this predicts affected births in 1 in 1.7 billion.", rows: [["All of Us", 20601, "14,060–30,187", 26], ["gnomAD v4", 23735, "16,986–33,165", 34], ["Combined", 22377, "17,386–28,800", 60, 1]] },
+    "+ Predicted LoF": { note: "Adding predicted loss-of-function variants. In All of Us this predicts affected births in 1 in 263 million.", rows: [["All of Us", 8116, "6,380–10,324", 66], ["gnomAD v4", 8151, "6,696–9,922", 99], ["Combined", 8137, "6,986–9,477", 165, 1]] },
+    "+ Predicted damaging": { note: "Adding predicted damaging variants (flagged by REVEL or SpliceAI). In All of Us this predicts affected births in 1 in 127 million.", rows: [["All of Us", 5638, "4,613–6,892", 95], ["gnomAD v4", 5933, "5,017–7,018", 136], ["Combined", 5812, "5,109–6,611", 231, 1]] }
   };
   var SLC = {
     "Established": { note: "Fewer than 20 heterozygous females in All of Us carried an established pathogenic variant, so the exact count and frequency cannot be reported. The combined estimate is a range.",
@@ -42,11 +42,13 @@
     "+ Predicted damaging": { note: "Adding predicted damaging variants (flagged by REVEL or SpliceAI). 51 heterozygous females in All of Us.",
       rows: [["All of Us", 6368, "4,844–8,371", 51], ["gnomAD v4", 8713, "6,885–11,025", 69], ["Combined", 7716, "6,453–9,225", 120, 1]] }
   };
-  /* Predicted affected US births per year, combined cohorts (Table 1, 2; Figure 3) */
+  /* Predicted birth prevalence, combined All of Us + gnomAD v4 cohorts (Table 1 of the preprint).
+     g: GAMT deficiency, 1 in N births (N, N at CI lower bound, N at CI upper bound).
+     c: creatine transporter deficiency, 1 in N male births (same order); Tier 1 is a range because the All of Us count is masked. */
   var BIRTHS = {
-    "Established": { g: [3.2, 3.0, 3.4], c: [10, null, null, 27], ratio: "3 to 8.5 : 1", note: "Established pathogenic variants: roughly 3 to 8.5 times as many boys with creatine transporter deficiency as children with GAMT deficiency." },
-    "+ Predicted LoF": { g: [3.5, 3.3, 3.8], c: [65, 51, 83], ratio: "18 : 1", note: "With predicted loss-of-function variants added: about 18 affected male births for every GAMT birth." },
-    "+ Predicted damaging": { g: [6.4, 6.0, 6.9], c: [117, 97, 139], ratio: "18 : 1", note: "With predicted damaging variants added as well: still about 18 to 1." }
+    "Established": { g: [1130000, 1220000, 1040000, "1 in 1.13 million"], c: [[185154, 66126], null, null, "1 in 185,000 to 1 in 66,100 male births"], ratio: "3.0 to 8.5 : 1", note: "Established pathogenic variants only: the predicted ratio of creatine transporter deficiency to GAMT deficiency is 3.0 to 8.5, closer to the ratio among reported patients (about 1.3)." },
+    "+ Predicted LoF": { g: [1020000, 1100000, 940000, "1 in 1.02 million"], c: [27698, 35234, 21773, "1 in 27,700 male births"], ratio: "18 : 1 (14 to 24)", note: "With predicted loss-of-function variants added: about 18 times as many predicted affected births from creatine transporter deficiency as from GAMT deficiency." },
+    "+ Predicted damaging": { g: [559000, 597000, 524000, "1 in 559,000"], c: [15432, 18451, 12907, "1 in 15,400 male births"], ratio: "18 : 1 (15 to 22)", note: "With predicted damaging variants added as well: still about 18 to 1." }
   };
   /* Serum creatinine, % difference vs non-carriers (Table 5) */
   var CREAT = [
@@ -131,28 +133,31 @@
 
   /* ---------- births: GAMT vs CTD (Figure 3) ---------- */
   function births(host) {
-    var names = Object.keys(BIRTHS), note = el("p", "callnote"), ratio = el("div", "stat"), rows = el("div", "rows"), visible = false, MAX = 150, rs = [];
+    var names = Object.keys(BIRTHS), note = el("p", "callnote"), ratio = el("div", "stat"), rows = el("div", "rows"), visible = false, MAX = 40, rs = [];
+    var perM = function (n) { return 1e6 / n; };            /* GAMT: affected per million births */
+    var perMc = function (m) { return 5e5 / m; };
+    var sh = function (n) { return n >= 1e6 ? (n / 1e6).toFixed(2) + "M" : fmt(n); };           /* CTD: male-birth prevalence halved, per million births */
     ratio.innerHTML = '<span class="label">Predicted ratio, CTD : GAMT</span><span class="num" id="ratioNum"></span>';
     function render(name) {
       var d = BIRTHS[name]; note.textContent = d.note; ratio.querySelector(".num").textContent = d.ratio; rows.innerHTML = ""; rs = [];
-      var g = prow({ lab: "GAMT deficiency", sub: "children per year", val: d.g[0].toFixed(1), vsub: "95% CI " + d.g[1] + "–" + d.g[2], cls: "c-gamt" });
-      var cc = d.c, cv = cc[1] == null ? "10–27" : String(cc[0]);
-      var c = prow({ lab: "Creatine transporter deficiency", sub: "boys per year", val: cv, vsub: cc[1] == null ? "range; exact count masked" : "95% CI " + cc[1] + "–" + cc[2], cls: "c-ctd" });
+      var g = prow({ lab: "GAMT deficiency", sub: "all births", val: d.g[3], vsub: "95% CI 1 in " + sh(d.g[2]) + " to " + sh(d.g[1]), cls: "c-gamt" });
+      var ct = d.c, range = Array.isArray(ct[0]);
+      var c = prow({ lab: "Creatine transporter deficiency", sub: "male births", val: range ? "1 in " + fmt(ct[0][0]) + " to " + fmt(ct[0][1]) : "1 in " + fmt(ct[0]), vsub: range ? "All of Us count masked" : "95% CI " + fmt(ct[2]) + " to " + fmt(ct[1]), cls: "c-ctd" });
       rows.appendChild(g); rows.appendChild(c);
-      [[g, d.g], [c, cc]].forEach(function (p, idx) {
-        var v = p[1][0], tr = p[0].querySelector(".track");
-        if (idx === 1 && p[1][1] == null) { rs.push([p[0], 10 / MAX * 100, (27 - 10) / MAX * 100]); }
-        else {
-          rs.push([p[0], v / MAX * 100]);
-          var ci = el("div", "ci"); ci.style.left = p[1][1] / MAX * 100 + "%"; ci.style.width = (p[1][2] - p[1][1]) / MAX * 100 + "%"; tr.appendChild(ci);
-        }
-      });
+      var gv = perM(d.g[0]), gl = perM(d.g[1]), gh = perM(d.g[2]);
+      rs.push([g, gv / MAX * 100]);
+      var ci = el("div", "ci"); ci.style.left = gl / MAX * 100 + "%"; ci.style.width = Math.max(0.6, (gh - gl) / MAX * 100) + "%"; g.querySelector(".track").appendChild(ci);
+      if (range) { var lo = perMc(ct[0][0]), hi = perMc(ct[0][1]); rs.push([c, lo / MAX * 100, (hi - lo) / MAX * 100]); }
+      else {
+        rs.push([c, perMc(ct[0]) / MAX * 100]);
+        var cl = perMc(ct[1]), ch = perMc(ct[2]), ci2 = el("div", "ci"); ci2.style.left = cl / MAX * 100 + "%"; ci2.style.width = (ch - cl) / MAX * 100 + "%"; c.querySelector(".track").appendChild(ci2);
+      }
       if (visible) rs.forEach(function (x, i) { setTimeout(function () { x[0]._set(x[1], x[2]); }, reduce ? 0 : i * 140); });
     }
     seg(host, names, render);
-    var top = el("div", "two"); var left = el("div", ""); left.style.display = "grid"; left.style.gap = "16px"; left.appendChild(note); left.appendChild(ratio);
+    var left = el("div", ""); left.style.display = "grid"; left.style.gap = "16px"; left.appendChild(note); left.appendChild(ratio);
     host.appendChild(left); host.appendChild(rows);
-    host.appendChild(el("p", "fine", "Combined All of Us and gnomAD v4 cohorts, about 3.6 million US births per year, half male. GAMT deficiency is estimated as q² × births and CTD as female carrier frequency × male births. CTD estimates do not include de novo variants."));
+    host.appendChild(el("p", "fine", "Combined All of Us and gnomAD v4 cohorts (Table 1 of the preprint). GAMT deficiency is q² per birth. Creatine transporter deficiency is q among male births, shown here per all births by halving, so both rows use the same denominator. Estimates do not include de novo variants."));
     render(names[0]);
     whenVisible(host, function () { visible = true; rs.forEach(function (x, i) { setTimeout(function () { x[0]._set(x[1], x[2]); }, reduce ? 0 : i * 140); }); });
   }
