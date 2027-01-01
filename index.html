@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,700;1,8..60,600&display=swap">
-<link rel="stylesheet" href="style.css?v=20261231f">
+<link rel="stylesheet" href="style.css?v=20261231i">
 </head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
@@ -74,54 +74,51 @@
 </header>
 
 <main class="wrap" id="top">
-  <div class="hero hero-band">
-    <div class="hero-main">
-      <p class="hero-kicker">Neuroscience · UCLA</p>
-      <h1>Human cell models and population genetics of inherited metabolic disease.</h1>
-      <p class="lede">I work on rare metabolic disorders that affect the brain. The main project is cerebral creatine deficiency, modeled in patient-derived iPSC neurons and cerebral organoids. The same population genetics approach, using All of Us and gnomAD, is applied to arginase 1 deficiency, a urea cycle disorder, and to PMOS, a common condition in women.</p>
-      <div class="first">
-        <ul>
-          <li>The first isogenic human iPSC-derived neuron model of GAMT deficiency.</li>
-          <li>A platform that combines automated human neuron modeling, drug screening and AAV gene editing for these disorders.</li>
-        </ul>
-      </div>
+  <div class="hero hero-band hero-home">
+    <canvas id="spark" aria-hidden="true"></canvas>
+    <div class="hh-text">
+      <p class="hero-kicker">Aleksander Bogoniewski · Neuroscience · UCLA</p>
+      <h1>We are working to cure genetic disease, starting in the brain.</h1>
+      <p class="lede">Some children are born without a working copy of a gene their brain needs for energy. We grow human neurons with the same defect, use robots to test drugs on them, and design gene therapies to put the gene back.</p>
       <div class="cta-row">
-        <a class="btn primary" href="#areas">Research areas</a>
-        <a class="btn" href="creatine.html#research">Creatine models</a>
+        <a class="btn primary" href="#path">See how</a>
         <a class="btn" href="https://www.medrxiv.org/content/10.64898/2026.12.29.26371717v1" target="_blank" rel="noopener">Read the preprint</a>
         <a class="btn" href="https://scholar.google.com/citations?user=MNiEL0IAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
       </div>
     </div>
-    <figure class="hero-mol areas-panel" aria-label="The three research areas">
-      <a href="creatine.html"><span class="ap-k">Creatine</span><b>AGAT, GAMT and SLC6A8 deficiency</b><span>Human neuron models, gene delivery and carrier frequency.</span></a>
-      <a href="arg1.html"><span class="ap-k">Urea cycle disorders</span><b>Arginase 1 deficiency</b><span>Carrier frequency by genetic ancestry and newborn screening.</span></a>
-      <a href="pcos.html"><span class="ap-k">Reproductive health</span><b>PMOS</b><span>Genetically predicted RNA splicing across 49 tissues.</span></a>
-    </figure>
     <div class="glance">
       <div><b><span data-count="1342824">1,342,824</span></b><span>people sequenced (All of Us + gnomAD v4)</span></div>
-      <div><b>3</b><span>research areas: creatine, urea cycle, PMOS</span></div>
-      <div><b>2</b><span>human neural models: neurons and organoids</span></div>
+      <div><b>First</b><span>isogenic human iPSC-derived neuron model of GAMT deficiency</span></div>
+      <div><b>5</b><span>genetic conditions under study</span></div>
       <div><b>6</b><span>conference talks, 2022 to 2026</span></div>
     </div>
   </div>
 
+  <section id="path" data-nav="How we do it">
+    <div class="sec-head rv">
+      <p class="label">How we do it</p>
+      <h2>From a patient&#8217;s DNA to a treatment</h2>
+      <p>A platform that combines automated human neuron modeling, drug screening and AAV gene editing for creatine deficiency.</p>
+    </div>
+    <div class="path">
+      <a class="pt pt-dna rv" href="creatine.html#population"><canvas id="crowd" aria-hidden="true"></canvas><span class="pt-t"><b>Find the variants</b><span>We search more than a million genomes for the variants that cause disease and count who carries them.</span></span></a>
+      <a class="pt rv" href="creatine.html#research"><img src="img/tile-neuron.jpg" decoding="async" alt="Human iPSC-derived neuron at day 21 with long branching neurites"><span class="pt-t"><b>Grow the neurons</b><span>Stem cells from patients, and lines edited with CRISPR, become human cortical neurons.</span></span></a>
+      <a class="pt rv" href="creatine.html#research"><img src="img/tile-organoid.jpg" decoding="async" alt="Section of a cerebral organoid at day 150 stained for nuclei, glia and synapses"><span class="pt-t"><b>Build brain tissue</b><span>Cerebral organoids show what the missing gene does as the brain develops.</span></span></a>
+      <a class="pt pt-bot rv" href="#automation"><img src="img/cellxpress.webp" decoding="async" alt="CellXpress.ai automated cell culture system"><span class="pt-t"><b>Test drugs with robots</b><span>An automated system feeds, images and screens the cells on a fixed schedule.</span></span></a>
+      <a class="pt pt-aav rv" href="creatine.html#gene-delivery"><svg viewBox="0 0 200 200" aria-hidden="true"><g class="cap"><path d="M100 22L168 61V139L100 178L32 139V61Z"/><path d="M100 22L64 82H136ZM32 61L64 82L32 139M168 61L136 82L168 139M64 82L100 144L136 82M32 139L100 144L168 139M100 144V178"/></g></svg><span class="pt-t"><b>Put the gene back</b><span>AAV vectors are designed to carry a working copy of the gene into neurons.</span></span></a>
+    </div>
+  </section>
+
   <section id="areas" data-nav="Research areas">
     <div class="sec-head rv">
       <p class="label">Research areas</p>
-      <h2>One approach, applied to three conditions</h2>
-      <p>Population genetics shows which variants matter and how common they are. Human cell models show what the variants do. Automation makes it possible to test treatments at scale.</p>
+      <h2>What we work on</h2>
+      <p>Creatine deficiency is the main project. Arginase 1 deficiency and PMOS are studied through human genetics.</p>
     </div>
     <div class="grid">
-      <div class="card rv" style=""><span class="label">Main project</span><h3><a href="creatine.html">Creatine</a></h3><p>Cerebral creatine deficiency syndromes are caused by variants in GATM, GAMT and SLC6A8. The work spans patient-derived neurons, AAV gene delivery and carrier frequency in over a million genomes.</p><p><a href="agat.html">AGAT</a> · <a href="gamt.html">GAMT</a> · <a href="slc6a8.html">SLC6A8</a> · <a href="creatine-map.html">Cerebral creatine map</a></p></div>
-      <div class="card rv" style=""><span class="label">Urea cycle disorders</span><h3><a href="arg1.html">Arginase 1</a></h3><p>Carrier frequency of ARG1 variants is up to sixfold higher in some ancestry groups. Weighting by the ancestry of US births brings the genomic estimate in line with newborn screening.</p><p><a href="arg1.html">Read more</a></p></div>
-      <div class="card rv" style="border-style:dashed"><span class="label">Reproductive health</span><h3><a href="pcos.html">PMOS</a></h3><p>A search of 49 human tissues for inherited differences in RNA splicing linked to PMOS, with a strong signal in DENND1A.</p><p><a href="pcos.html">Read more</a></p></div>
-    </div>
-    <div style="height:24px"></div>
-    <div class="stats rv">
-      <a class="stat" href="agat.html"><span class="label">AGAT · GATM</span><span class="num">1 in 5,600 to 20,600</span><p>Carrier frequency.</p></a>
-      <a class="stat" href="gamt.html"><span class="label">GAMT</span><span class="num">1 in 430 to 720</span><p>Carrier frequency.</p></a>
-      <a class="stat" href="slc6a8.html"><span class="label">SLC6A8 · CTD</span><span class="num">1 in 7,700 to 13,800</span><p>Female carrier frequency.</p></a>
-      <a class="stat" href="arg1.html"><span class="label">ARG1 · arginase 1</span><span class="num">1 in 1,229 to 639</span><p>Carrier frequency.</p></a>
+      <div class="card rv"><span class="label">Creatine</span><h3><a href="creatine.html">A brain without its energy reserve</a></h3><p>Variants in GATM, GAMT or SLC6A8 leave the brain short of creatine and cause intellectual disability, epilepsy and developmental delay.</p><p><a href="agat.html">AGAT</a> · <a href="gamt.html">GAMT</a> · <a href="slc6a8.html">SLC6A8</a> · <a href="creatine-map.html">Cerebral creatine map</a></p></div>
+      <div class="card rv"><span class="label">Urea cycle disorders</span><h3><a href="arg1.html">Who carries arginase 1 deficiency</a></h3><p>Carrier frequency of ARG1 variants differs up to sixfold between ancestry groups. Accounting for this brings genomic estimates of arginase 1 deficiency in line with newborn screening.</p><p><a href="arg1.html">Arginase 1</a></p></div>
+      <div class="card rv"><span class="label">Reproductive health</span><h3><a href="pcos.html">RNA splicing and PMOS risk</a></h3><p>We searched 49 human tissues for inherited differences in RNA splicing linked to PMOS and found 233 candidate regions.</p><p><a href="pcos.html">PMOS</a></p></div>
     </div>
   </section>
 
@@ -185,7 +182,7 @@
         </div>
         <div class="video-note">
           <p>From the session “Models of Cerebral Creatine Deficiencies”. The player loads from YouTube when you press play.</p>
-          <p><a href="https://www.youtube.com/watch?v=20261231fC_BfeVOu00&amp;t=2036s" target="_blank" rel="noopener">Open on YouTube at 33:56</a></p>
+          <p><a href="https://www.youtube.com/watch?v=20261231iC_BfeVOu00&amp;t=2036s" target="_blank" rel="noopener">Open on YouTube at 33:56</a></p>
         </div>
       </div>
       <ul class="talks" aria-label="Presentations">
@@ -233,9 +230,9 @@
   </section>
 </main>
 
-<script src="site.js?v=20261231f" defer></script>
-<script src="neuro.js?v=20261231f" defer></script>
-<script src="subnav.js?v=20261231f" defer></script>
+<script src="site.js?v=20261231i" defer></script>
+<script src="home.js?v=20261231i" defer></script>
+<script src="subnav.js?v=20261231i" defer></script>
 <script>
 (function () {
   var root = document.documentElement;
