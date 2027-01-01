@@ -84,9 +84,9 @@
         if (dep > 0.25) { ctx.fillStyle = "#fff"; ctx.globalAlpha = 0.35 * dep; ctx.beginPath(); ctx.arc(x - rr * 0.3, y - rr * 0.3, rr * 0.38, 0, 6.283); ctx.fill(); }
         if (d.case_ && k > 0.6) { var p = (Math.sin(now / 700 + d.ph) + 1) / 2, far = dep < -0.2 ? 0.35 : 1; ctx.strokeStyle = fg; ctx.lineWidth = 1.4; ctx.globalAlpha = far * (e > 0.9 ? 0.3 + 0.55 * p : 0.85); ctx.beginPath(); ctx.arc(x, y, rr + 2 + (e > 0.9 ? 3 * p : 0.8), 0, 6.283); ctx.stroke(); }
       });
-      ctx.globalAlpha = 1; ctx.fillStyle = fg; ctx.font = "600 12px 'Open Sans', Arial, sans-serif"; ctx.textAlign = "center";
+      ctx.globalAlpha = 1; ctx.fillStyle = fg; ctx.font = "600 12px Inter, Arial, sans-serif"; ctx.textAlign = "center";
       G.forEach(function (gg, i) { ctx.globalAlpha = Math.max(0, e * 1.4 - .4); var C = geo[i]; ctx.fillText(gg.a.toUpperCase(), C[0], C[1] + C[2] + 18); });
-      ctx.globalAlpha = Math.max(0, 1 - e * 3) * 0.7; ctx.font = "400 12px 'Open Sans', Arial, sans-serif"; ctx.fillText("Drag to rotate · rings = women with PMOS", W / 2, H - 10); ctx.globalAlpha = 1;
+      ctx.globalAlpha = Math.max(0, 1 - e * 3) * 0.7; ctx.font = "400 12px Inter, Arial, sans-serif"; ctx.fillText("Drag to rotate · rings = women with PMOS", W / 2, H - 10); ctx.globalAlpha = 1;
     }
     function loop(now) { raf = 0; if (!visible || document.hidden) { lastNow = 0; return; } draw(now); raf = requestAnimationFrame(loop); }
     function go() { if (!reduce && !raf) raf = requestAnimationFrame(loop); }
@@ -122,7 +122,7 @@
     var cFill = el("path", { fill: "var(--muted)", opacity: 0.18 }), cLine = el("path", { fill: "none", stroke: "var(--muted)", "stroke-width": 2.5 });
     var aFill = el("path", { fill: "var(--accent)", opacity: 0.2 }), aLine = el("path", { fill: "none", stroke: "var(--accent)", "stroke-width": 2.5 });
     var m1 = el("line", { y1: 28, y2: BASE, stroke: "var(--muted)", "stroke-dasharray": "4 4", opacity: 0.6 }), m2 = el("line", { y1: 28, y2: BASE, stroke: "var(--accent)", "stroke-dasharray": "4 4", opacity: 0.8 });
-    var T = function (x, y, s, fill, anchor) { var t = el("text", { x: x, y: y, fill: fill, "font-size": 13, "font-weight": 600, "text-anchor": anchor || "middle", "font-family": "Open Sans, Arial, sans-serif" }); t.textContent = s; return t; };
+    var T = function (x, y, s, fill, anchor) { var t = el("text", { x: x, y: y, fill: fill, "font-size": 13, "font-weight": 600, "text-anchor": anchor || "middle", "font-family": "Inter, Arial, sans-serif" }); t.textContent = s; return t; };
     T(X0, 206, "Fewer risk variants", "var(--muted)", "start"); T(X1, 206, "More risk variants", "var(--muted)", "end"); T(W / 2, 224, "Polygenic score", "var(--muted)");
     T(sx(-1.6), 52, "Women without PMOS", "var(--muted)"); var lc = T(sx(1.9), 52, "Women with PMOS", "var(--accent)");
     function set(shift) {

@@ -27,7 +27,7 @@
   var root = el("g", { "clip-path": "url(#aavClip)" }, svg);
   var S = function (fill, stroke, w) { return "fill:" + fill + ";stroke:" + (stroke || "none") + ";stroke-width:" + (w || 1.5); };
   var ACC = "var(--accent)", WARN = "var(--warn)", MUT = "var(--muted)", LINE = "var(--line)", FG = "var(--fg)", SURF = "var(--surface)", VIO = "#7a5af8", TEAL = "var(--fold)";
-  var tx = function (x, y, s, o) { o = o || {}; var t = el("text", { x: x, y: y, "text-anchor": o.a || "start", style: "font:" + (o.w || 600) + " " + (o.s || 12) + "px 'Open Sans',Arial,sans-serif;fill:" + (o.c || MUT) }, o.p || root); t.textContent = s; return t; };
+  var tx = function (x, y, s, o) { o = o || {}; var t = el("text", { x: x, y: y, "text-anchor": o.a || "start", style: "font:" + (o.w || 600) + " " + (o.s || 12) + "px Inter,Arial,sans-serif;fill:" + (o.c || MUT) }, o.p || root); t.textContent = s; return t; };
 
   /* background and cell */
   el("rect", { x: 0, y: 0, width: 960, height: 540, style: "fill:color-mix(in srgb," + ACC + " 4%," + SURF + ")" }, root);
@@ -88,14 +88,14 @@
   var gL = el("g", {}, root);
   var segs = [["ITR", 30, MUT], ["promoter", 48, TEAL], ["GAMT", 56, VIO], ["pA", 28, MUT], ["ITR", 30, MUT]], sx = 0;
   var LW = segs.reduce(function (s, q) { return s + q[1] + 2; }, 0);
-  segs.forEach(function (q) { el("rect", { x: sx - LW / 2, y: -9, width: q[1], height: 18, rx: 5, style: "fill:" + q[2] + ";opacity:.9" }, gL); if (q[0] !== "ITR") { var t = el("text", { x: sx - LW / 2 + q[1] / 2, y: 4, "text-anchor": "middle", style: "font:700 9.5px 'Open Sans',Arial;fill:#fff" }, gL); t.textContent = q[0]; } sx += q[1] + 2; });
+  segs.forEach(function (q) { el("rect", { x: sx - LW / 2, y: -9, width: q[1], height: 18, rx: 5, style: "fill:" + q[2] + ";opacity:.9" }, gL); if (q[0] !== "ITR") { var t = el("text", { x: sx - LW / 2 + q[1] / 2, y: 4, "text-anchor": "middle", style: "font:700 9.5px Inter,Arial;fill:#fff" }, gL); t.textContent = q[0]; } sx += q[1] + 2; });
   /* episome ring */
   var gR = el("g", {}, root), RR = 40, circ = 2 * Math.PI * RR;
   [["promoter", .28, TEAL], ["GAMT", .38, VIO], ["pA", .12, MUT], ["ITR", .22, "var(--line)"]].reduce(function (off, q) {
     el("circle", { r: RR, cx: 0, cy: 0, transform: "rotate(-90)", style: "fill:none;stroke:" + q[2] + ";stroke-width:13;stroke-dasharray:" + (circ * q[1] - 2) + " " + circ + ";stroke-dashoffset:" + (-off * circ) }, gR); return off + q[1];
   }, 0);
   el("circle", { r: 26, style: "fill:" + SURF + ";opacity:.0" }, gR);
-  var polym = el("g", {}, gR); el("circle", { cx: 30, cy: -34, r: 8, style: "fill:" + WARN }, polym); var pt = el("text", { x: 30, y: -31, "text-anchor": "middle", style: "font:700 8px 'Open Sans',Arial;fill:#fff" }, polym); pt.textContent = "Pol II";
+  var polym = el("g", {}, gR); el("circle", { cx: 30, cy: -34, r: 8, style: "fill:" + WARN }, polym); var pt = el("text", { x: 30, y: -31, "text-anchor": "middle", style: "font:700 8px Inter,Arial;fill:#fff" }, polym); pt.textContent = "Pol II";
   /* mRNA */
   var mr = []; for (var m = 0; m < 3; m++) { var g = el("g", {}, root); el("path", { d: "M-12 0 q4 -7 8 0 t8 0 t8 0 t8 0", style: "fill:none;stroke:" + ACC + ";stroke-width:2.4;stroke-linecap:round" }, g); el("circle", { cx: -12, cy: 0, r: 3, style: "fill:" + ACC }, g); mr.push(g); }
   /* ribosomes */
@@ -116,17 +116,19 @@
   var place = function (g, x, y, s, o) { g.setAttribute("transform", "translate(" + x.toFixed(1) + " " + y.toFixed(1) + ") scale(" + (s == null ? 1 : s) + ")"); g.style.opacity = o == null ? 1 : o; };
   var show = function (e, o) { e.style.opacity = o; };
 
-  var mq = window.matchMedia("(max-width: 640px)"), cam = { x: 480, y: 270, init: false }, hm = ["aavM0", "aavM1", "aavM2"].map(function (id) { return document.getElementById(id); });
+  var mq = window.matchMedia("(max-width: 640px)"), cam = { x: 480, y: 270, init: false }, edge = null, tick = 0, hm = ["aavM0", "aavM1", "aavM2"].map(function (id) { return document.getElementById(id); });
   if (!hm[0]) hm = null;
   function camera(t, tA) {
     var mob = mq.matches;
     gM.style.display = mob ? "none" : "";
-    if (!mob) { svg.setAttribute("viewBox", "0 0 960 540"); cam.init = false; return; }
+    if (!edge) edge = [].filter.call(svg.querySelectorAll("text"), function (x) { return /^(Extracellular space|Neuron \(cytosol\)|Nucleus|Pol II|Schematic, not to scale)$/.test(x.textContent); });
+    if (!mob) { edge.forEach(function (x) { x.style.visibility = ""; }); svg.setAttribute("viewBox", "0 0 960 540"); cam.init = false; return; }
     var tx2, ty2 = 270;
     if (t < 10) tx2 = tA[0] + 70; else if (t < 16.5) tx2 = tA[0] + 40; else if (t < 24) tx2 = 650; else { tx2 = 405; ty2 = 300; }
     tx2 = Math.max(200, Math.min(760, tx2)); ty2 = Math.max(250, Math.min(290, ty2));
     if (!cam.init) { cam.x = tx2; cam.y = ty2; cam.init = true; } else { cam.x += (tx2 - cam.x) * 0.06; cam.y += (ty2 - cam.y) * 0.06; }
     svg.setAttribute("viewBox", (cam.x - 200).toFixed(1) + " " + (cam.y - 250).toFixed(1) + " 400 500");
+    if (tick++ % 5 === 0) { var f = svg.getBoundingClientRect(); edge.forEach(function (x) { var r = x.getBoundingClientRect(); x.style.visibility = r.left >= f.left + 3 && r.right <= f.right - 3 && r.top >= f.top + 3 && r.bottom <= f.bottom - 3 ? "" : "hidden"; }); }   /* hide labels the phone view would cut off */
   }
   function render(t) {
     var A, w, u, pos, v;
