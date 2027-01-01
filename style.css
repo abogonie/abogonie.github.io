@@ -1176,3 +1176,4 @@ main > section#families { padding-block: clamp(28px, 4vw, 52px); }
 .panel .fine { line-height: 1.6; }
 .tbl { width: 0; min-width: 100%; }
 .pubcard p { overflow-wrap: anywhere; }
+@media (max-width: 640px) { .panel svg.uc { width: calc(100% + 28px) !important; margin-inline: -14px !important; } }
