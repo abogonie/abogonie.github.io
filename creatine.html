@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,700;1,8..60,600&display=swap">
-<link rel="stylesheet" href="style.css?v=20261231m">
+<link rel="stylesheet" href="style.css?v=20261231p">
 </head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
@@ -74,22 +74,15 @@
 </header>
 
 <main class="wrap" id="top">
-  <div class="hero hero-band">
+  <div class="hero hero-band hero-cr">
     <div class="hero-main">
       <p class="hero-kicker">Creatine · UCLA</p>
-      <h1>Modeling creatine deficiency in the developing <em>human</em> brain.</h1>
-      <p class="lede">Cerebral creatine deficiency syndromes (CCDS) are inborn errors of creatine synthesis (AGAT and GAMT) and transport (SLC6A8). Patients present with intellectual disability, epilepsy and developmental delay because the brain cannot make or take up creatine, its energy reserve. I model these disorders in patient-derived and CRISPR-edited iPSCs, NGN2 cortical neurons and cerebral organoids, and pair the models with population genetics.</p>
-      <div class="first">
-        <ul>
-          <li>The first isogenic human iPSC-derived neuron model of GAMT deficiency.</li>
-          <li>A platform that combines automated human neuron modeling, drug screening and AAV gene editing for these disorders.</li>
-        </ul>
-      </div>
+      <h1>Creatine deficiency in the developing <em>human</em> brain</h1>
+      <p class="lede">Cerebral creatine deficiency syndromes (CCDS) are inborn errors of creatine synthesis (AGAT and GAMT) and transport (SLC6A8). Patients present with intellectual disability, epilepsy and developmental delay because the brain cannot make or take up creatine, its energy reserve. This page covers the three disorders, the human models we use to study them and how common they are.</p>
       <div class="cta-row">
-        <a class="btn primary" href="#projects">See the projects</a>
-        <a class="btn" href="#research">Lab research</a>
+        <a class="btn primary" href="#disorders">The three disorders</a>
+        <a class="btn" href="#research">Lab models</a>
         <a class="btn" href="https://www.medrxiv.org/content/10.64898/2026.12.29.26371717v1" target="_blank" rel="noopener">Read the preprint</a>
-        <a class="btn" href="https://scholar.google.com/citations?user=MNiEL0IAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
       </div>
     </div>
     <figure class="hero-mol" aria-label="Figure: the creatine pathway, with the three genes and the deficiency each one causes">
@@ -110,35 +103,18 @@
       <figcaption>Select a gene to read about the disorder it causes. The split between routes is illustrative, and the role in synaptic signaling is proposed.
         <span class="hf-key"><span class="k"><i style="background:#8b5cf6"></i>arginine</span> <span class="k"><i style="background:#e0529c"></i>glycine</span> <span class="k"><i style="background:#c2622a"></i>GAA</span> <span class="k"><i style="background:#2f7be0"></i>creatine</span> <span class="k"><i style="background:#9b8cff"></i>phosphocreatine</span> <span class="k"><i style="background:#f5c542"></i>ATP</span> <span class="k"><i style="background:#9ccc3c"></i>ornithine</span> <span class="k"><i style="background:#e9d5ff"></i>SAM</span> <span class="k"><i style="background:#94a3b8"></i>SAH</span> <span class="k"><i style="background:#3ecfb8"></i>creatinine (side product)</span></span></figcaption>
     </figure>
-    <div class="glance">
-      <div><b><span data-count="1342824">1,342,824</span></b><span>people sequenced (All of Us + gnomAD v4)</span></div>
-      <div><b>3</b><span>creatine-pathway genes: GATM, GAMT, SLC6A8</span></div>
-      <div><b>2</b><span>human neural models: neurons and organoids</span></div>
-      <div><b>7</b><span>talks given, 2022 to 2026</span></div>
-    </div>
   </div>
 
-  <div class="uses" aria-label="Platforms and data used">
-    <span class="uses-l">Platforms and data</span>
-    <ul><li><a href="#research">iPSC · NGN2 neurons</a></li><li><a href="#research">Cerebral organoids</a></li><li><a href="index.html#automation">CellXpress.ai</a></li><li><a href="index.html#automation">IN Carta</a></li><li><a href="#gene-delivery">AAV vectors</a></li><li><a href="#population">All of Us</a></li><li><a href="#population">gnomAD v4</a></li><li><a href="#population">ClinVar</a></li></ul>
-  </div>
-
-  <section id="projects" data-nav="Projects">
+  <section id="disorders" data-nav="Disorders">
     <div class="sec-head rv">
-      <p class="label">Projects</p>
-      <h2>How the projects fit together</h2>
-      <p>I study how the loss of creatine alters the developing human brain and whether it can be corrected. We identify the variants in population data and model them in iPSC-derived neurons. Automation then allows us to test treatments on those neurons at a larger scale.</p>
+      <p class="label">Disorders</p>
+      <h2>Three genes can cause creatine deficiency</h2>
+      <p>Two of them make creatine and the third moves it into cells. Patients can look similar in the clinic, however the biochemistry and the treatment are different.</p>
     </div>
-    <div class="chain five rv">
-      <a class="node" href="#research"><span class="step">01</span><h3>Patient-derived iPSCs</h3><p>Lines from patients, plus CRISPR-edited lines that remove the gene.</p></a>
-      <i class="flow" style="--d:0s" aria-hidden="true"></i>
-      <a class="node" href="#research"><span class="step">02</span><h3>Neurons and organoids</h3><p>NGN2 cortical neurons and cerebral organoids that follow early human development.</p></a>
-      <i class="flow" style="--d:0.5s" aria-hidden="true"></i>
-      <a class="node" href="index.html#automation"><span class="step">03</span><h3>Automated culture and imaging</h3><p>Cultures are maintained on the CellXpress.ai and analyzed in IN Carta.</p></a>
-      <i class="flow" style="--d:1s" aria-hidden="true"></i>
-      <a class="node" href="index.html#automation"><span class="step">04</span><h3>Drug screening</h3><p>Small molecules tested under identical, automated conditions.</p></a>
-      <i class="flow" style="--d:1.5s" aria-hidden="true"></i>
-      <a class="node" href="index.html#automation"><span class="step">05</span><h3>AAV gene editing</h3><p>AAV vectors that deliver a working copy of the gene.</p></a>
+    <div class="grid trio">
+      <div class="card rv"><span class="label">GATM · 15q21.1</span><h3><a href="agat.html">AGAT deficiency</a></h3><p>AGAT carries out the first step of creatine synthesis. Guanidinoacetate and creatine are both low. It is autosomal recessive and responds to creatine supplementation.</p></div>
+      <div class="card rv"><span class="label">GAMT · 19p13.3</span><h3><a href="gamt.html">GAMT deficiency</a></h3><p>GAMT carries out the second step. Creatine is low and guanidinoacetate accumulates, which is neurotoxic. It is autosomal recessive and is treated with creatine and ornithine.</p></div>
+      <div class="card rv"><span class="label">SLC6A8 · Xq28</span><h3><a href="slc6a8.html">Creatine transporter deficiency</a></h3><p>Creatine is made but cannot enter the cells that need it. It is X-linked and mostly affects boys. Creatine supplementation is largely ineffective.</p></div>
     </div>
   </section>
   <section id="research" data-nav="Models">
@@ -155,7 +131,7 @@
         </figure>
         <p class="label">Organoids</p>
         <h3>Cerebral organoids</h3>
-        <p>Patient-derived and CRISPR-edited iPSCs are patterned into cerebral organoids that follow early human cortical development. Organoids from two GAMT-deficient patient lines showed no significant difference in growth from wild-type controls through day 50. However, expression of CTIP2, a marker of mature deep-layer cortical neurons, was nearly absent, and there was less Olig2 and GFAP staining, which suggests that they mature more slowly. These results are preliminary.</p>
+        <p>Patient-derived and CRISPR-edited iPSCs are patterned into cerebral organoids that follow early human cortical development. Organoids from two GAMT-deficient patient lines showed no significant difference in growth from wild-type controls through day 50. However, expression of CTIP2, a marker of mature deep-layer cortical neurons, was nearly absent, and there was less Olig2 and GFAP staining, which suggests that they mature more slowly. We are also generating asteroids, which are three-dimensional cultures of neurons and astrocytes. These results are preliminary.</p>
         <div class="meta"><span class="tag">iPSC-derived</span><span class="tag">Maturation</span><span class="tag">Glia</span></div>
       </div>
       <div class="card rv">
@@ -255,7 +231,7 @@
     <div class="sec-head rv">
       <p class="label">Gene delivery</p>
       <h2>How an AAV vector can restore GAMT in a neuron</h2>
-      <p>Adeno-associated virus (AAV) vectors are a leading platform for gene delivery [1], and AAV9 crosses the blood-brain barrier to transduce neurons in neonatal mice [7]. The schematic follows one capsid from the neuronal surface to a working GAMT enzyme, showing a neuron-targeted approach. Liver-directed AAV restored brain creatine and resolved behavioral deficits in Gamt-deficient mice [8], and a CNS-directed AAV9 vector improved brain biochemistry in mice, although its neurological benefit has not yet been tested [12].</p>
+      <p>Adeno-associated virus (AAV) vectors are a leading platform for gene delivery [1], and AAV9 crosses the blood-brain barrier to transduce neurons in neonatal mice [7]. The schematic follows one capsid from the neuronal surface to a working GAMT enzyme, showing a neuron-targeted approach. Liver-directed AAV restored brain creatine and resolved behavioral deficits in Gamt-deficient mice [8], and a CNS-directed AAV9 vector improved brain biochemistry in mice, although its neurological benefit has not yet been tested [12]. In our lab, we are evaluating an AAV9 vector carrying GAMT in the knockout neurons.</p>
     </div>
     <figure class="aav rv" id="aav">
       <div class="aav-bar"><div class="aav-chips" id="aavChips" role="group" aria-label="Delivery steps"></div><button class="btn" id="aavPlay" type="button">Pause</button></div>
@@ -318,11 +294,11 @@
   </section>
 </main>
 
-<script src="site.js?v=20261231m" defer></script>
-<script src="neuro.js?v=20261231m" defer></script>
-<script src="subnav.js?v=20261231m" defer></script>
-<script src="popgen.js?v=20261231m" defer></script>
-<script src="aav.js?v=20261231m" defer></script>
+<script src="site.js?v=20261231p" defer></script>
+<script src="neuro.js?v=20261231p" defer></script>
+<script src="subnav.js?v=20261231p" defer></script>
+<script src="popgen.js?v=20261231p" defer></script>
+<script src="aav.js?v=20261231p" defer></script>
 <script>
 (function () {
   var root = document.documentElement;
@@ -398,7 +374,7 @@
 
 })();
 </script>
-<script src="heroflow.js?v=20261231m" defer></script>
+<script src="heroflow.js?v=20261231p" defer></script>
 <script data-goatcounter="https://abogonie.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

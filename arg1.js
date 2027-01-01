@@ -64,31 +64,44 @@
     var ud = [];
     for (i = 0; i < 6; i++) { urea.push({ x: 0, y: 0, a: 0 }); ud.push(sv("circle", { r: 4.5, fill: "var(--fold)", opacity: 0 }, dg)); }
     var slots = []; for (i = 0; i < N; i++) { var ang = Math.PI * (0.18 + 0.64 * (i / (N - 1))); slots.push([X0 + 36 + 22 * (i % 3), Y1 - 24 - 20 * Math.floor(i / 3)]); }
+    var mh = sv("g", { transform: "translate(252 150) scale(.95)" }, svg), mon = sv("g", { "class": "mon" }, mh); mon.innerHTML = '<g class="mon-body"><ellipse cx="38" cy="22" rx="7" ry="9" fill="#4fae5b"/><ellipse cx="82" cy="22" rx="7" ry="9" fill="#4fae5b"/><ellipse cx="60" cy="116" rx="12" ry="6" fill="#3f9a4b"/><ellipse cx="86" cy="116" rx="10" ry="5" fill="#3f9a4b"/><path d="M60 24c-22 0-34 18-34 42v34c0 14 10 20 34 20s34-6 34-20V66c0-24-12-42-34-42z" fill="#62c36d" stroke="#3f9a4b" stroke-width="2"/><g class="mon-eyes"><circle cx="48" cy="50" r="9" fill="#fff"/><circle cx="72" cy="50" r="9" fill="#fff"/><circle cx="46" cy="51" r="4.2" fill="#1b2a22"/><circle cx="70" cy="51" r="4.2" fill="#1b2a22"/></g><path class="mon-smile" d="M49 66q11 9 22 0" fill="none" stroke="#1b2a22" stroke-width="2.6" stroke-linecap="round"/><ellipse class="mon-o" cx="60" cy="69" rx="6" ry="7" fill="#1b2a22"/><rect x="30" y="82" width="60" height="32" rx="8" fill="#fff" stroke="#c9d1dd"/><text x="60" y="97" text-anchor="middle" font-size="13" font-weight="800" font-family="Open Sans, Arial, sans-serif" fill="#1b2230">Cure</text><text x="60" y="110" text-anchor="middle" font-size="12" font-weight="800" font-family="Open Sans, Arial, sans-serif" fill="#e0405a">ARG1-D</text></g><g class="mon-arm"><path d="M34 96L22 82" stroke="#62c36d" stroke-width="9" stroke-linecap="round"/><path d="M24 76L4 62V102L24 90Z" fill="#8a93a6" stroke="#5d6577" stroke-width="2" stroke-linejoin="round"/><ellipse cx="4" cy="82" rx="3.5" ry="20" fill="#3d4352"/></g>';
+    var NZ = [256, 228], phase = 0, pt = 0;      /* 0 waiting, 1 arriving, 2 vacuuming, 3 leaving */
+    function callVac() { if (phase === 0 && mode === 1 && piled > 0 && !reduce) { phase = 1; pt = 0; mon.classList.add("here"); } }
+    svg.addEventListener("click", callVac);
     var note = el("p", "callnote");
-    var readout = el("p", "fine");
     function reset() {
       ps.forEach(function (p, k) { p.s = k * P / N; p.pile = -1; });
       urea.forEach(function (u) { u.a = 0; });
-      piled = 0;
+      piled = 0; phase = 0; pt = 0; mon.classList.remove("on"); mon.classList.toggle("here", !!(reduce && mode)); ps.forEach(function (p) { p.suck = 0; });
     }
     var piled = 0;
     function draw() {
       ps.forEach(function (p, k) {
-        var xy = p.pile >= 0 ? [p.px, p.py] : at(p.s);
+        var xy = p.pile >= 0 || p.suck ? [p.px, p.py] : at(p.s); dots[k].setAttribute("r", p.suck ? Math.max(1.5, 6.5 * (1 - p.suck * .75)) : 6.5);
         dots[k].setAttribute("cx", xy[0]); dots[k].setAttribute("cy", xy[1]);
-        dots[k].setAttribute("fill", p.pile >= 0 ? "var(--warn)" : "var(--accent)");
+        dots[k].setAttribute("fill", p.pile >= 0 || p.suck ? "var(--warn)" : "var(--accent)");
       });
       urea.forEach(function (u, k) { ud[k].setAttribute("cx", u.x); ud[k].setAttribute("cy", u.y); ud[k].setAttribute("opacity", u.a > 0 ? Math.min(1, u.a) : 0); });
       var frac = mode === 0 ? 0.12 : 0.12 + 0.88 * (piled / N);
       gf.setAttribute("width", gw * frac); gf.setAttribute("fill", mode === 0 ? "var(--accent)" : "var(--warn)");
-      gv.textContent = mode === 0 ? "in range" : piled > N * 0.6 ? "markedly high" : "rising";
+      gv.textContent = mode === 0 ? "in range" : phase >= 2 ? "falling" : piled > N * 0.6 ? "markedly high" : "rising";
     }
     function step() {
-      frame++;
+      frame++; pt++;
+      if (mode === 1) {
+        if (phase === 0 && piled >= 9) callVac();
+        else if (phase === 1 && pt > 45) { phase = 2; pt = 0; mon.classList.add("on"); }
+        else if (phase === 2 && pt % 11 === 0) {
+          var near = null; ps.forEach(function (p) { if (p.pile >= 0 && (!near || p.px > near.px || (p.px === near.px && p.py < near.py))) near = p; });
+          if (near) { near.pile = -1; near.suck = .001; near.fx = near.px; near.fy = near.py; piled--; }
+          else if (!ps.some(function (p) { return p.suck; })) { phase = 3; pt = 0; mon.classList.remove("on"); }
+        } else if (phase === 3 && pt > 50) { phase = 0; mon.classList.remove("here"); }
+      }
       ps.forEach(function (p, k) {
+        if (p.suck) { p.suck += .035; if (p.suck >= 1) { p.suck = 0; p.s = 0; return; } var z = p.suck * p.suck; p.px = p.fx + (NZ[0] - p.fx) * z; p.py = p.fy + (NZ[1] - p.fy) * z; return; }
         if (p.pile >= 0) { p.px += (slots[p.pile][0] - p.px) * 0.08; p.py += (slots[p.pile][1] - p.py) * 0.08; return; }
         var before = p.s; p.s = (p.s + 1.5) % P;
-        if (mode === 1 && before < S_ARG1 && p.s >= S_ARG1 && Math.random() < 0.97) { p.s = S_ARG1; var xy = at(S_ARG1); p.pile = piled; p.px = xy[0]; p.py = xy[1]; piled++; return; }
+        if (mode === 1 && before < S_ARG1 && p.s >= S_ARG1 && Math.random() < 0.97) { p.s = S_ARG1; var xy = at(S_ARG1); var used = {}, f = 0; ps.forEach(function (q) { if (q.pile >= 0) used[q.pile] = 1; }); while (used[f]) f++; p.pile = f; p.px = xy[0]; p.py = xy[1]; piled++; return; }
         if (mode === 0 && before < S_ARG1 + len[3] / 2 && p.s >= S_ARG1 + len[3] / 2) {
           var u = urea.filter(function (q) { return q.a <= 0; })[0]; if (u) { u.x = X0; u.y = (Y0 + Y1) / 2; u.a = 1.4; }
         }
@@ -101,7 +114,7 @@
       mode = m; reset(); cross.style.display = m ? "" : "none";
       arg1Edge.setAttribute("stroke", m ? "var(--warn)" : "var(--accent)"); arg1Edge.setAttribute("stroke-dasharray", m ? "3 7" : "");
       uLab.setAttribute("opacity", m ? 0.3 : 1);
-      note.textContent = m ? "Without ARG1, arginine cannot be split. It collects behind the block and plasma arginine stays high." : "With ARG1, arginine is split into ornithine, which re-enters the cycle, and urea, which leaves.";
+      note.textContent = m ? "Without ARG1, arginine cannot be split. It builds up, and plasma arginine rises. The vacuum stands in for treatment, which lowers arginine but has to be continued." : "With ARG1, arginine is split into ornithine, which re-enters the cycle, and urea, which leaves.";
       if (reduce) { if (m) { var k; for (k = 0; k < N; k++) { var p = ps[k]; p.pile = k; p.px = slots[k][0]; p.py = slots[k][1]; piled = N; } } draw(); }
     }
     seg(h, ["Normal ARG1", "ARG1 deficiency"], function (n, i) { setMode(i); }, "Enzyme state");

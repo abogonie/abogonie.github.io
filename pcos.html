@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,700;1,8..60,600&display=swap">
-<link rel="stylesheet" href="style.css?v=20261231m">
+<link rel="stylesheet" href="style.css?v=20261231p">
 </head>
 <body>
 <div class="progress" aria-hidden="true"></div>
@@ -68,7 +68,7 @@
       <div class="card rv"><span class="label">Result</span><h3>233 candidate regions</h3><p>At these regions, inherited differences in splicing may be linked to PMOS risk. Our strongest signal was in DENND1A, a gene already linked to androgen production in PMOS.</p></div>
       <div class="card rv"><span class="label">Beyond gene activity</span><h3>Splicing adds information</h3><p>In most of the cases we could test, the splicing signal remained after we accounted for the gene’s overall activity. This suggests that studying gene activity alone can miss part of the picture.</p></div>
     </div>
-    <div class="panel rv" style="margin-top:28px"><h3>How a splicing scan works</h3><p class="sub">A variant near a splice site can change how often the cell uses one junction instead of another. If that predicted change tracks with PMOS risk, the junction is a candidate for the mechanism.</p><div style="overflow-x:auto"><svg id="spl" viewBox="0 0 640 240" role="img" aria-label="A gene with three exons. Arcs above show two ways the cell can splice it: including the middle exon, or skipping it. A genetic variant near the middle exon changes how often each junction is used. The predicted use of each junction is tested against PMOS risk." style="width:100%;min-width:560px;height:auto;display:block"><g fill="none" stroke-linecap="round"><path d="M70 130 H570" stroke="var(--line)" stroke-width="2"/><path d="M110 124 Q175 58 240 124" stroke="var(--accent)" stroke-width="3"/><path d="M320 124 Q385 58 450 124" stroke="var(--accent)" stroke-width="3"/><path d="M110 118 Q280 -20 450 118" stroke="var(--warn)" stroke-width="3" stroke-dasharray="7 6"/></g><g stroke="var(--line)" stroke-width="1.5"><rect x="30" y="112" width="80" height="36" rx="5" fill="var(--surface)"/><rect x="240" y="112" width="80" height="36" rx="5" fill="var(--surface)"/><rect x="450" y="112" width="80" height="36" rx="5" fill="var(--surface)"/></g><g fill="var(--muted)" font-size="13" text-anchor="middle"><text x="70" y="135">exon 1</text><text x="280" y="135">exon 2</text><text x="490" y="135">exon 3</text></g><g font-size="13" fill="var(--muted)"><path d="M30 18 H62" stroke="var(--accent)" stroke-width="3"/><text x="70" y="23">junctions used when exon 2 is included</text><path d="M350 18 H382" stroke="var(--warn)" stroke-width="3" stroke-dasharray="7 6"/><text x="390" y="23">junction used when exon 2 is skipped</text></g><path d="M226 148 V182" stroke="var(--fg)" stroke-width="1.5"/><circle cx="226" cy="188" r="6" fill="var(--fg)"/><text x="226" y="212" font-size="13" text-anchor="middle" fill="var(--muted)">genetic variant near the splice site</text><g font-size="13" fill="var(--muted)"><text x="400" y="190">predicted use of each junction,</text><text x="400" y="208">tested against PMOS risk</text></g></svg></div></div>
+    <div class="panel rv splice" style="margin-top:28px"><h3>One gene can make different messages</h3><p class="sub">A gene is copied into RNA, and the cell then cuts out the pieces it does not need and joins the rest. A change in the DNA near a splice site can alter which pieces are kept. We looked for places where this predicted change is linked to PMOS risk.</p><div id="splice"></div><p class="fine">Illustration of splicing in general. The proportions shown are not results from our study.</p></div>
   </section>
 
   <section id="diverse-cohort" data-nav="Diverse cohort">
@@ -128,9 +128,10 @@
     </footer>
   </section>
 </main>
-<script src="site.js?v=20261231m" defer></script>
-<script src="subnav.js?v=20261231m" defer></script>
-<script src="pcos.js?v=20261231m" defer></script>
+<script src="site.js?v=20261231p" defer></script>
+<script src="subnav.js?v=20261231p" defer></script>
+<script src="splice.js?v=20261231p" defer></script>
+<script src="pcos.js?v=20261231p" defer></script>
 <script data-goatcounter="https://abogonie.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
