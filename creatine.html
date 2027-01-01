@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,700;1,8..60,600&display=swap">
-<link rel="stylesheet" href="style.css?v=20261231i">
+<link rel="stylesheet" href="style.css?v=20261231k">
 </head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
@@ -107,14 +107,14 @@
         <rect x="224" y="398" width="32" height="12" rx="3" class="hx-collar"/>
         <g class="hx-bins"><path d="M43 552 V614 Q43 624 53 624 H137 Q147 624 147 614 V552" class="hx-bin" stroke="#9b8cff"/><text x="95" y="642" text-anchor="middle" class="fg-b" fill="#9b8cff">Phosphocreatine</text><text x="95" y="656" text-anchor="middle" class="fg-s">energy store (CK)</text><path d="M188 552 V614 Q188 624 198 624 H282 Q292 624 292 614 V552" class="hx-bin" stroke="#f5c542"/><text x="240" y="642" text-anchor="middle" class="fg-b" fill="#f5c542">ATP on demand</text><text x="240" y="656" text-anchor="middle" class="fg-s">PCr + ADP → ATP</text><path d="M333 552 V614 Q333 624 343 624 H427 Q437 624 437 614 V552" class="hx-bin" stroke="#ff9f5a"/><text x="385" y="642" text-anchor="middle" class="fg-b" fill="#ff9f5a">Synaptic signaling</text><text x="385" y="656" text-anchor="middle" class="fg-s">proposed role</text></g>
       </svg>
-      <figcaption>Three genes, three disorders. Select a gene to read about it. Schematic: the split between routes is illustrative, and synaptic signaling is a proposed role.
+      <figcaption>Select a gene to read about the disorder it causes. The split between routes is illustrative, and the role in synaptic signaling is proposed.
         <span class="hf-key"><span class="k"><i style="background:#8b5cf6"></i>arginine</span> <span class="k"><i style="background:#e0529c"></i>glycine</span> <span class="k"><i style="background:#c2622a"></i>GAA</span> <span class="k"><i style="background:#2f7be0"></i>creatine</span> <span class="k"><i style="background:#9b8cff"></i>phosphocreatine</span> <span class="k"><i style="background:#f5c542"></i>ATP</span> <span class="k"><i style="background:#9ccc3c"></i>ornithine</span> <span class="k"><i style="background:#e9d5ff"></i>SAM</span> <span class="k"><i style="background:#94a3b8"></i>SAH</span> <span class="k"><i style="background:#3ecfb8"></i>creatinine (side product)</span></span></figcaption>
     </figure>
     <div class="glance">
       <div><b><span data-count="1342824">1,342,824</span></b><span>people sequenced (All of Us + gnomAD v4)</span></div>
       <div><b>3</b><span>creatine-pathway genes: GATM, GAMT, SLC6A8</span></div>
       <div><b>2</b><span>human neural models: neurons and organoids</span></div>
-      <div><b>6</b><span>conference talks, 2022 to 2026</span></div>
+      <div><b>7</b><span>talks given, 2022 to 2026</span></div>
     </div>
   </div>
 
@@ -126,19 +126,19 @@
   <section id="projects" data-nav="Projects">
     <div class="sec-head rv">
       <p class="label">Projects</p>
-      <h2>From a patient variant to a candidate therapy</h2>
-      <p>My research asks how a missing metabolite changes the developing human brain, and whether that can be corrected. Population genetics shows which variants matter, stem-cell neurons show what they do, and automation lets me test treatments at scale.</p>
+      <h2>How the projects fit together</h2>
+      <p>I study how the loss of creatine alters the developing human brain and whether it can be corrected. We identify the variants in population data and model them in iPSC-derived neurons. Automation then allows us to test treatments on those neurons at a larger scale.</p>
     </div>
     <div class="chain five rv">
       <a class="node" href="#research"><span class="step">01</span><h3>Patient-derived iPSCs</h3><p>Lines from patients, plus CRISPR-edited lines that remove the gene.</p></a>
       <i class="flow" style="--d:0s" aria-hidden="true"></i>
       <a class="node" href="#research"><span class="step">02</span><h3>Neurons and organoids</h3><p>NGN2 cortical neurons and cerebral organoids that follow early human development.</p></a>
       <i class="flow" style="--d:0.5s" aria-hidden="true"></i>
-      <a class="node" href="index.html#automation"><span class="step">03</span><h3>Automated culture and imaging</h3><p>CellXpress.ai handles the cells and IN Carta reads every image.</p></a>
+      <a class="node" href="index.html#automation"><span class="step">03</span><h3>Automated culture and imaging</h3><p>Cultures are maintained on the CellXpress.ai and analyzed in IN Carta.</p></a>
       <i class="flow" style="--d:1s" aria-hidden="true"></i>
       <a class="node" href="index.html#automation"><span class="step">04</span><h3>Drug screening</h3><p>Small molecules tested under identical, automated conditions.</p></a>
       <i class="flow" style="--d:1.5s" aria-hidden="true"></i>
-      <a class="node" href="index.html#automation"><span class="step">05</span><h3>AAV gene editing</h3><p>Gene-based strategies to correct the defect.</p></a>
+      <a class="node" href="index.html#automation"><span class="step">05</span><h3>AAV gene editing</h3><p>AAV vectors that deliver a working copy of the gene.</p></a>
     </div>
   </section>
   <section id="research" data-nav="Models">
@@ -150,8 +150,8 @@
     <div class="grid">
       <div class="card rv">
         <figure class="fig">
-          <img src="img/organoid.jpg" width="784" height="388" decoding="async" alt="Cerebral organoid at day 150, immunostained for DAPI, Olig2, GFAP and synaptophysin">
-          <figcaption>Cerebral organoid, day 150. DAPI (nuclei), Olig2 (oligodendrocyte lineage), GFAP (astrocytes), synaptophysin (synapses).</figcaption>
+          <img src="img/organoid.jpg?v=3" width="1600" height="687" decoding="async" alt="Cerebral organoid at day 150, immunostained for DAPI, Olig2, GFAP and synaptophysin">
+          <figcaption>Cerebral organoid at day 150, grown from a gene-corrected SLC6A8 patient line. DAPI (nuclei), Olig2 (oligodendrocyte lineage), GFAP (astrocytes), synaptophysin (synapses).</figcaption>
         </figure>
         <p class="label">Organoids</p>
         <h3>Cerebral organoids</h3>
@@ -160,8 +160,8 @@
       </div>
       <div class="card rv">
         <figure class="fig">
-          <img src="img/neurons.jpg" width="620" height="360" decoding="async" alt="Day 21 iPSC-derived neurons imaged at 1000x and 2000x, stained for Hoechst, endogenous GFP and NeuN">
-          <figcaption>iPSC-derived neurons, day 21, 1000× and 2000×. Hoechst (nuclei), endogenous GFP, NeuN (mature neurons).</figcaption>
+          <img src="img/neurons.jpg?v=2" width="1400" height="815" decoding="async" alt="Day 21 iPSC-derived neurons imaged at 1000x and 2000x, stained for Hoechst, endogenous GFP and NeuN">
+          <figcaption>Neurons at day 21 from an SLC6A8 patient line, 1000× and 2000×. Hoechst (nuclei), endogenous GFP, NeuN (mature neurons).</figcaption>
         </figure>
         <p class="label">Neurons</p>
         <h3>Cortical neurons from a GAMT knockout line</h3>
@@ -172,7 +172,7 @@
         <svg class="st" viewBox="0 0 580 210" role="img" aria-label="Skeletal structures of guanidinoacetate and creatine"><use href="#s-gaa" x="0" y="0" width="280" height="190"/><use href="#s-cr" x="300" y="0" width="280" height="190"/><text class="st-cap" x="140" y="204">GAA</text><text class="st-cap" x="440" y="204">Creatine</text></svg>
         <p class="label">Metabolism</p>
         <h3>Creatine and guanidinoacetate</h3>
-        <p>GAMT transfers a methyl group from S-adenosylmethionine to GAA to form creatine. Loss of function depletes creatine and causes GAA to accumulate. The work compares how each metabolite affects iPSC proliferation and neuronal maturation, with and without a functional pathway.</p>
+        <p>GAMT transfers a methyl group from S-adenosylmethionine to GAA to form creatine. Loss of function depletes creatine and causes GAA to accumulate. We are comparing how each metabolite affects iPSC proliferation and neuronal maturation, with and without a functional pathway.</p>
         <div class="meta"><span class="tag">GAMT</span><span class="tag">Supplementation</span><span class="tag">Neurodevelopment</span></div>
       </div>
     </div>
@@ -318,11 +318,11 @@
   </section>
 </main>
 
-<script src="site.js?v=20261231i" defer></script>
-<script src="neuro.js?v=20261231i" defer></script>
-<script src="subnav.js?v=20261231i" defer></script>
-<script src="popgen.js?v=20261231i" defer></script>
-<script src="aav.js?v=20261231i" defer></script>
+<script src="site.js?v=20261231k" defer></script>
+<script src="neuro.js?v=20261231k" defer></script>
+<script src="subnav.js?v=20261231k" defer></script>
+<script src="popgen.js?v=20261231k" defer></script>
+<script src="aav.js?v=20261231k" defer></script>
 <script>
 (function () {
   var root = document.documentElement;
@@ -398,7 +398,7 @@
 
 })();
 </script>
-<script src="heroflow.js?v=20261231i" defer></script>
+<script src="heroflow.js?v=20261231k" defer></script>
 <script data-goatcounter="https://abogonie.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

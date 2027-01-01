@@ -1113,3 +1113,17 @@ img, svg, video, canvas { max-width: 100%; }
 .hero-home h1 { font-size: clamp(2.5rem, 4.9vw, 4.6rem); }
 .pt img[src*="neuron"] { object-position: 50% 100%; }
 .hero-home > .hh-text { align-self: flex-start; justify-self: start; }
+
+/* v12: photograph hero */
+.hero-home { isolation: isolate; }
+#spark { left: auto; right: calc(50% - 50vw); margin: 0; width: min(66vw, 1300px); height: 100%; mix-blend-mode: screen; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 42%); mask-image: linear-gradient(90deg, transparent 0, #000 42%); }
+.hero-home > .glance { background: linear-gradient(90deg, transparent, rgba(8, 24, 48, .72) 45%); }
+.hh-cap { margin: 0; font: 400 .8rem/1.45 var(--font-ui); color: var(--hero-mute); max-width: 52ch; }
+.tl { display: grid; gap: 26px; align-content: start; }
+.tl h3 { font-size: 1.05rem; margin: 0 0 6px; }
+.tl .next { color: var(--accent); font-weight: 700; }
+.talks li small { display: block; color: var(--muted); font-size: .85rem; line-height: 1.45; margin-top: 2px; }
+@media (max-width: 860px) { #spark { position: relative; order: 1; right: auto; left: auto; width: 100vw; height: 320px; margin-left: calc(50% - 50vw); z-index: 0; -webkit-mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent); } .hero-home > .hh-text { order: 0; margin-block: 0; } .hero-home > .glance { order: 2; background: none; } }
+.hero-home > .glance { background: none; }
+@media (min-width: 861px) { #spark { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 42%), linear-gradient(#000 72%, rgba(0,0,0,.12) 90%); mask-image: linear-gradient(90deg, transparent 0, #000 42%), linear-gradient(#000 72%, rgba(0,0,0,.12) 90%); -webkit-mask-composite: source-in; mask-composite: intersect; } }
+.talks .yr { white-space: nowrap; }
