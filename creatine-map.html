@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="A cell-type-resolved map of creatine production and transport across the human brain, from 17 million single-cell transcriptomes. Work in progress.">
+<meta name="description" content="A cell-type-resolved map of creatine production and transport across the human brain. Unpublished.">
 <meta name="theme-color" content="#1d5bd8">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='9' fill='%231d5bd8'/%3E%3C/svg%3E">
 <style>html{color-scheme:light}body{margin:0}img{max-width:100%}</style>
@@ -12,14 +12,14 @@
 <link rel="canonical" href="https://abogonie.github.io/creatine-map.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Cerebral creatine map · Aleksander Bogoniewski">
-<meta property="og:description" content="A cell-type-resolved map of creatine production and transport across the human brain, from 17 million single-cell transcriptomes. Work in progress.">
+<meta property="og:description" content="A cell-type-resolved map of creatine production and transport across the human brain. Unpublished.">
 <meta property="og:url" content="https://abogonie.github.io/creatine-map.html">
 <meta property="og:image" content="https://abogonie.github.io/img/organoid.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,700;1,8..60,600&display=swap">
-<link rel="stylesheet" href="style.css?v=20261231c">
+<link rel="stylesheet" href="style.css?v=20261231d">
 </head>
 <body>
 <div class="progress" aria-hidden="true"></div>
@@ -44,15 +44,15 @@
 <main class="wrap" id="top">
   <div class="page-hero hero2">
 <div class="ph-text">
-<p class="label">Creatine · work in progress</p>
+<p class="label">Creatine · unpublished</p>
 <h1>Where the human brain makes and moves creatine</h1>
-<p class="lede">Creatine buffers ATP in the brain, and children who cannot make or import it have intellectual disability, speech delay and seizures. Which brain cells make creatine, and which cells take it up, has not been mapped in people. We combined 17 million single-cell transcriptomes with bulk and spatial atlases to map the pathway across cell types and 61 brain regions.</p>
+<p class="lede">Creatine buffers ATP in the brain, and children who cannot make or import it have intellectual disability, speech delay and seizures. Which brain cells make creatine, and which take it up, has not been mapped in people. This project maps the pathway across cell types and brain regions.</p>
 </div>
-<aside class="hero-card" aria-label="Key numbers"><div class="hs"><b>17,080,702 cells</b><span>Single-cell transcriptomes from healthy human brain, covering 61 adult regions in 13 divisions.</span></div><div class="hs"><b>Oligodendrocytes</b><span>Highest relative expression of <span class="gene">GATM</span> in all 61 regions and of <span class="gene">GAMT</span> in 60 of 61.</span></div><div class="hs"><b>Opposing gradients</b><span>From forebrain to hindbrain, oligodendrocyte <span class="gene">GATM</span> rises and <span class="gene">SLC6A8</span> falls.</span></div></aside>
+<aside class="hero-card" aria-label="Key points"><div class="hs"><b>Synthesis</b><span>Which cells express <span class="gene">GATM</span> and <span class="gene">GAMT</span>, the two enzymes that make creatine.</span></div><div class="hs"><b>Transport</b><span>Which cells import creatine through <span class="gene">SLC6A8</span>, and which could release it.</span></div><div class="hs"><b>Use</b><span>Which cells carry the creatine kinases that put creatine to work.</span></div></aside>
   </div>
 
   <section>
-    <div class="rv" style="display:grid;gap:18px"><div class="notice rv" role="note"><span aria-hidden="true">●</span><span><b>Work in progress.</b> This is an unpublished manuscript that has not been peer reviewed, and numbers may change. The panels shown are clipped from our figures. The full figures are held back.</span></div></div>
+    <div class="rv" style="display:grid;gap:18px"><div class="notice rv" role="note"><span aria-hidden="true">●</span><span><b>Unpublished.</b> This work is in preparation for journal submission. Results will be posted here after publication.</span></div></div>
   </section>
 
   <section id="question" data-nav="The question">
@@ -67,71 +67,14 @@
     <div class="defic rv" style="margin-top:24px"><div class="strip" role="group" aria-label="Creatine pathway"><span class="met">Arginine + glycine</span><i class="flow" style="--d:0s" aria-hidden="true"></i><a class="enz" href="agat.html">AGAT<small>GATM</small></a><i class="flow" style="--d:0.5s" aria-hidden="true"></i><span class="met">GAA</span><i class="flow" style="--d:1s" aria-hidden="true"></i><a class="enz" href="gamt.html">GAMT<small>GAMT</small></a><i class="flow" style="--d:1.5s" aria-hidden="true"></i><span class="met">Creatine</span><i class="flow" style="--d:2s" aria-hidden="true"></i><a class="enz" href="slc6a8.html">CRT1<small>SLC6A8</small></a></div></div>
   </section>
 
-  <section id="atlas" data-nav="The atlas">
+  <section id="approach" data-nav="Approach">
     <div class="sec-head rv">
-      <p class="label">The atlas</p>
-      <h2>17 million cells, 61 regions, 19 pathway genes</h2>
-    </div>
-    <div class="stats rv">
-      <div class="stat"><span class="label">Adult</span><span class="num">10,358,373</span><p>Cells from 61 anatomical regions in 13 divisions, from cortex to brainstem, cerebellum, spinal cord and white matter.</p></div>
-      <div class="stat"><span class="label">Child and adolescent</span><span class="num">816,927</span><p>Cells from developing brain, used to follow the pathway across age.</p></div>
-      <div class="stat"><span class="label">Prenatal</span><span class="num">5,408,174</span><p>Cells from prenatal brain.</p></div>
-    </div>
-    <div class="prose rv" style="margin-top:24px">
-      <p>Expression of 19 genes covering creatine synthesis, precursor supply, transport and use was resolved in these cells and checked independently in 6,868 bulk tissue samples from GTEx, the Allen Human Brain Atlas and BrainSpan, and in the Human Protein Atlas. Of the 61 regions, 36 were represented by three or fewer donors, so individual regions are candidates until confirmed.</p>
-    </div>
-  </section>
-
-  <section id="cell-types" data-nav="Cell types">
-    <div class="sec-head rv">
-      <p class="label">Cell types</p>
-      <h2>Oligodendrocytes express the synthesis enzymes</h2>
+      <p class="label">Approach</p>
+      <h2>A map across cell types and brain regions</h2>
     </div>
     <div class="prose rv">
-      <p>In adult brain, oligodendrocytes accounted for 64% of <span class="gene">GATM</span>, 45% of <span class="gene">GAMT</span> and 48% of <span class="gene">SLC6A8</span> normalized expression. For <span class="gene">GATM</span>, the lowest oligodendrocyte value in any region exceeded the highest neuronal value in any region. <span class="gene">GAMT</span> is less restricted: oligodendrocytes expressed 14.3 times as much <span class="gene">GATM</span> as neurons of the same region but only 2.3 times as much <span class="gene">GAMT</span>, and neurons hold the largest share of <span class="gene">GAMT</span> expression in 31 regions.</p>
+      <p>We combine public single-cell, bulk and spatial atlases of the healthy human brain to ask which cell types and regions express the genes for creatine synthesis, precursor supply, transport and use. The aim is a map that shows where the pathway is active and which cells could supply creatine to which others.</p>
     </div>
-    <figure class="pfig rv"><div class="pf-img"><a href="img/map-expression-umap.png" target="_blank" rel="noopener" aria-label="Open the full-size panel"><img src="img/map-expression-umap.png" width="1700" height="394" decoding="async" alt="Maps of 150,000 adult brain cells colored by expression of GATM, GAMT, SLC6A8, SLC16A12 and SLC22A15. Expression is strongest in the oligodendrocyte cluster for the synthesis genes, SLC6A8 and SLC22A15, and in the choroid plexus for SLC16A12."></a></div><figcaption>Mean expression of the synthesis and transport genes across 150,000 adult brain cells. Clipped panel from a manuscript in progress.</figcaption></figure>
-    <div class="split" style="margin-top:28px;align-items:center">
-      <figure class="pfig rv" style="margin:0"><div class="pf-img"><a href="img/map-mrna-share.png" target="_blank" rel="noopener" aria-label="Open the full-size panel"><img src="img/map-mrna-share.png" width="771" height="771" decoding="async" alt="Stacked bars showing the share of each gene&#8217;s mRNA by cell type. Oligodendrocytes hold 64% of GATM, 45% of GAMT, 48% of SLC6A8 and 58% of SLC22A15; neurons hold 46% of GAMT and 38% of SLC6A8."></a></div><figcaption>Share of each gene&#8217;s mRNA by cell type in the adult atlas. Clipped panel from a manuscript in progress.</figcaption></figure>
-      <div class="prose"><p>The candidate efflux transporter <span class="gene">SLC22A15</span> tracks <span class="gene">GATM</span>, with the highest expression in oligodendrocytes in all 61 regions. MCT12 (<span class="gene">SLC16A12</span>) is largely restricted to the choroid plexus, and <span class="gene">SLC16A9</span> is mainly astrocytic. Transporters for arginine and guanidinoacetate sit at the borders with blood and cerebrospinal fluid.</p><p>The creatine kinases, which mark cells equipped to use creatine, are complementary. The mitochondrial isoform (<span class="gene">CKMT1A</span> and <span class="gene">CKMT1B</span>) is almost entirely neuronal (90% and 95%), and <span class="gene">CKB</span> is highest in astrocytes in 60 of 61 regions.</p></div>
-    </div>
-  </section>
-
-  <section id="cells-do-both" data-nav="Both steps">
-    <div class="sec-head rv">
-      <p class="label">Both steps in one cell</p>
-      <h2>GATM and GAMT are found together in single cells</h2>
-    </div>
-    <div class="prose rv">
-      <p>In rat cortex, the two enzymes were proposed to sit in separate cells, with guanidinoacetate passed between them. We found no sign of that in the human brain. Within the oligodendrocyte lineage, cells containing both transcripts were slightly more frequent than expected by chance (9.4% observed, 8.1% expected). Across 1,043 adult groups of cells, the median odds ratio was 1.22, and co-detection was more frequent than expected in 119 groups and less frequent in only 6.</p>
-      <p>Both transcripts were detected in 15.8% of oligodendrocytes positive for either enzyme. Single-cell data miss many transcripts, so this low figure is expected even if every cell expressed both.</p>
-    </div>
-    <figure class="pfig rv"><div class="pf-img"><a href="img/map-coexpression.png" target="_blank" rel="noopener" aria-label="Open the full-size panel"><img src="img/map-coexpression.png" width="1700" height="430" decoding="async" alt="Hexagon maps of 46,308 oligodendrocyte-lineage cells showing where GATM, GAMT or both are detected, and the amount expected by chance."></a></div><figcaption>Cells of the oligodendrocyte lineage in which GATM, GAMT or both are detected, against the amount expected by chance. Clipped panel from a manuscript in progress.</figcaption></figure>
-  </section>
-
-  <section id="regions" data-nav="Regions">
-    <div class="sec-head rv">
-      <p class="label">Regions</p>
-      <h2>Opposite gradients from forebrain to hindbrain</h2>
-    </div>
-    <div class="split" style="align-items:center">
-      <div class="prose rv">
-        <p>Region explained 41% of the variance in oligodendrocyte <span class="gene">GATM</span> and 50% in <span class="gene">SLC6A8</span>, and much of it follows the rostro-caudal axis. Oligodendrocyte <span class="gene">GATM</span> rises from cortex to medulla and cerebellum (Spearman &#961; = 0.77), while <span class="gene">SLC6A8</span> falls (&#961; = &#8722;0.79). The gradients held within the one atlas processed with a single protocol.</p>
-        <p>Beyond cell composition, candidate hotspots emerge: <span class="gene">GAMT</span> in the hypothalamus, most of all the arcuate nucleus, and <span class="gene">SLC6A8</span> in the pallidum, mammillary bodies and hippocampus. These stay candidates until confirmed independently.</p>
-      </div>
-      <figure class="pfig rv" style="margin:0"><div class="pf-img"><a href="img/map-gradient.png" target="_blank" rel="noopener" aria-label="Open the full-size panel"><img src="img/map-gradient.png" width="849" height="533" decoding="async" alt="Line chart of oligodendrocyte GATM and SLC6A8 expression across brain divisions from cortex to cerebellum. GATM rises and SLC6A8 falls along this axis."></a></div><figcaption>Oligodendrocyte expression along the rostro-caudal axis. Clipped panel from a manuscript in progress.</figcaption></figure>
-    </div>
-  </section>
-
-  <section id="model" data-nav="A working model">
-    <div class="sec-head rv">
-      <p class="label">A working model</p>
-      <h2>White matter makes the most creatine machinery but holds less creatine</h2>
-    </div>
-    <div class="prose rv">
-      <p>White matter, where synthesis enzyme expression is highest, contains less creatine than cortex in published spectroscopy data. That suggests transport and use, not synthesis, may decide where creatine accumulates. The drawing shows one reading of the expression data. It is a hypothesis, not a result.</p>
-    </div>
-    <div class="panel rv" style="margin-top:24px"><h3>How creatine could move between cells</h3><p class="sub">Each dot is a molecule. Arginine and glycine enter an oligodendrocyte, creatine is made there, and a candidate efflux transporter could release it toward neurons.</p><div data-chart="creatine-model"></div></div>
   </section>
 
   <section id="status" data-nav="Status">
@@ -140,8 +83,8 @@
       <h2>Where the work stands</h2>
     </div>
     <div class="placeholder rv">
-      <strong>Manuscript in progress.</strong>
-      <p>The analysis is complete but the manuscript is still being revised. Full figures and the atlas will be shared when it is posted.</p>
+      <strong>In preparation.</strong>
+      <p>The manuscript is in preparation. Findings, figures and data will be added after publication.</p>
     </div>
   </section>
 
@@ -165,9 +108,8 @@
     </footer>
   </section>
 </main>
-<script src="site.js?v=20261231c" defer></script>
-<script src="subnav.js?v=20261231c" defer></script>
-<script src="creatine-map.js?v=20261231c" defer></script>
+<script src="site.js?v=20261231d" defer></script>
+<script src="subnav.js?v=20261231d" defer></script>
 <script data-goatcounter="https://abogonie.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
