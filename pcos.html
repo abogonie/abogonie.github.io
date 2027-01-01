@@ -4,22 +4,22 @@
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="PMOS (formerly PCOS) side project: testing whether genetically predicted RNA splicing across 49 tissues explains risk beyond gene expression, with replication in All of Us.">
+<meta name="description" content="We searched 49 human tissues for inherited differences in RNA splicing linked to PMOS and found 233 candidate regions, including a strong signal in DENND1A.">
 <meta name="theme-color" content="#1d5bd8">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='9' fill='%231d5bd8'/%3E%3C/svg%3E">
 <style>html{color-scheme:light}body{margin:0}img{max-width:100%}</style>
-<title>PCOS / PMOS · Aleksander Bogoniewski</title>
+<title>PMOS · Aleksander Bogoniewski</title>
 <link rel="canonical" href="https://abogonie.github.io/pcos.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="PCOS / PMOS · Aleksander Bogoniewski">
-<meta property="og:description" content="PMOS (formerly PCOS) side project: testing whether genetically predicted RNA splicing across 49 tissues explains risk beyond gene expression, with replication in All of Us.">
+<meta property="og:title" content="PMOS · Aleksander Bogoniewski">
+<meta property="og:description" content="We searched 49 human tissues for inherited differences in RNA splicing linked to PMOS and found 233 candidate regions, including a strong signal in DENND1A.">
 <meta property="og:url" content="https://abogonie.github.io/pcos.html">
 <meta property="og:image" content="https://abogonie.github.io/img/organoid.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,700;1,8..60,600&display=swap">
-<link rel="stylesheet" href="style.css?v=20261231a">
+<link rel="stylesheet" href="style.css?v=20261231b">
 </head>
 <body>
 <div class="progress" aria-hidden="true"></div>
@@ -31,7 +31,7 @@
       <a href="agat.html">AGAT</a>
       <a href="gamt.html">GAMT</a>
       <a href="slc6a8.html">SLC6A8</a>
-      <a href="pcos.html" aria-current="page">PCOS</a>
+      <a href="pcos.html" aria-current="page">PMOS</a>
       <button class="theme" id="theme" type="button" aria-label="Switch between light and dark">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
       </button>
@@ -43,25 +43,28 @@
   <div class="page-hero hero2">
 <div class="ph-text">
 <p class="label">Side project · Women’s health</p>
-<h1>Does genetically predicted splicing explain PMOS risk beyond gene expression?</h1>
-<p class="lede">Polyendocrine metabolic ovarian syndrome (PMOS), formerly polycystic ovary syndrome (PCOS), is the most common endocrine disorder in women of reproductive age. Genome-wide studies have found more than 90 risk loci, but most lie in regulatory DNA and the gene they act through is unknown. Most studies infer that gene from expression. I am testing whether genetically predicted RNA splicing across 49 human tissues points to risk that expression does not, and checking the findings in All of Us.</p>
+<h1>Looking at PMOS through RNA splicing</h1>
+<p class="lede">Polyendocrine metabolic ovarian syndrome (PMOS), formerly called polycystic ovary syndrome, runs in families. Scientists have found many regions of DNA linked to it, but for most of them we still don’t know what they do.</p>
 </div>
-<aside class="hero-card" aria-label="Key points"><div class="hs"><b>Known</b><span>Genome-wide studies have reported more than 90 PMOS risk loci (94 in the 2025 multi-ancestry study), most outside protein-coding sequence.</span></div><div class="hs"><b>Testing</b><span>Whether genetically predicted splicing in 49 tissues is associated with PMOS, and whether that holds after accounting for gene expression.</span></div><div class="hs"><b>Not yet known</b><span>Which genes, splice junctions and tissues carry the risk, and whether the findings replicate in a diverse US cohort.</span></div></aside>
+<aside class="hero-card" aria-label="Key points"><div class="hs"><b>928,000 tests</b><span>Genetically predicted splicing, tested across 49 human tissues.</span></div><div class="hs"><b>233 candidate regions</b><span>Where inherited differences in splicing may be linked to PMOS risk.</span></div><div class="hs"><b>DENND1A</b><span>The strongest signal, in a gene already linked to androgen production in PMOS.</span></div></aside>
   </div>
 
   <section>
-    <div class="rv" style="display:grid;gap:18px"><div class="notice rv" role="note"><span aria-hidden="true">●</span><span><b>Unpublished.</b> This is work in progress and has not been peer reviewed. Results are not shown here until they have been reviewed and cleared. PMOS is the new name for PCOS (<a href="https://doi.org/10.1016/S0140-6736(26)00717-8" target="_blank" rel="noopener">Teede et al., <i>Lancet</i> 2026</a>); this site uses both.</span></div></div>
+    <div class="rv" style="display:grid;gap:18px"><div class="notice rv" role="note"><span aria-hidden="true">●</span><span><b>Unpublished.</b> These results are from a manuscript in preparation and have not been peer reviewed. PMOS is the new name for polycystic ovary syndrome (<a href="https://doi.org/10.1016/S0140-6736(26)00717-8" target="_blank" rel="noopener">Teede et al., <i>Lancet</i> 2026</a>).</span></div></div>
   </section>
 
-  <section id="where-things-stand" data-nav="Where things stand">
+  <section id="where-things-stand" data-nav="What’s new">
     <div class="sec-head rv">
-      <p class="label">Where things stand</p>
-      <h2>Known, being tested, and not yet known</h2>
+      <p class="label">What’s new</p>
+      <h2>Does a DNA difference change how a gene is spliced?</h2>
     </div>
-    <div class="grid trio">
-      <div class="card rv"><span class="label">Already known</span><h3>Published risk loci</h3><p>PMOS is heritable: in a Dutch twin-family study the correlation was 0.71 in identical twin sisters and 0.38 in non-identical twins and sisters. Large genetic studies have since identified 29 and 94 risk loci (<a href="https://doi.org/10.1038/s41588-026-02543-9" target="_blank" rel="noopener">Moolhuijsen et al., <i>Nat Genet</i> 2026</a>; <a href="https://doi.org/10.1038/s41588-025-02393-x" target="_blank" rel="noopener">Zhao et al., <i>Nat Genet</i> 2025</a>). Most lie outside protein-coding sequence, so the gene each one acts through has to be inferred.</p></div>
-      <div class="card rv"><span class="label">Being tested</span><h3>Splicing as a second layer</h3><p>Transcriptome-wide association studies of PMOS have mostly used gene expression. I model the genetically predicted excision of introns across 49 GTEx tissues, test each junction against a multi-ancestry PMOS genome-wide study, and ask whether the signal persists after conditioning on predicted expression of the same gene. Colocalization with splicing quantitative trait loci asks whether risk and splicing share a causal variant. The findings are then checked in whole genomes from All of Us.</p></div>
-      <div class="card rv" style="border-style:dashed"><span class="label">Not yet known</span><h3>Open questions</h3><p>Which genes, junctions and tissues carry splicing-mediated risk, and what each change does to the transcript. A scan of this kind tests common variants acting on a gene’s own splicing, so it cannot assess effects on other genes’ splicing. Results are being prepared and are held until they are cleared.</p></div>
+    <div class="prose rv">
+      <p>Most follow-up studies ask whether these DNA differences change how much of a gene is made. We asked a different question: do they change how a gene’s message is cut and joined? This process, called splicing, lets one gene produce different versions of a protein.</p>
+    </div>
+    <div class="grid trio" style="margin-top:24px">
+      <div class="card rv"><span class="label">Scale</span><h3>928,000 tests, 49 tissues</h3><p>To our knowledge, this is the first dedicated study of genetically predicted splicing in PMOS across many tissues.</p></div>
+      <div class="card rv"><span class="label">Result</span><h3>233 candidate regions</h3><p>At these regions, inherited differences in splicing may be linked to PMOS risk. Our strongest signal was in DENND1A, a gene already linked to androgen production in PMOS.</p></div>
+      <div class="card rv"><span class="label">Beyond gene activity</span><h3>Splicing adds information</h3><p>In most of the cases we could test, the splicing signal remained after we accounted for the gene’s overall activity. This suggests that studying gene activity alone can miss part of the picture.</p></div>
     </div>
     <div class="panel rv" style="margin-top:28px"><h3>How a splicing scan works</h3><p class="sub">A variant near a splice site can change how often the cell uses one junction instead of another. If that predicted change tracks with PMOS risk, the junction is a candidate for the mechanism.</p><div style="overflow-x:auto"><svg id="spl" viewBox="0 0 640 240" role="img" aria-label="A gene with three exons. Arcs above show two ways the cell can splice it: including the middle exon, or skipping it. A genetic variant near the middle exon changes how often each junction is used. The predicted use of each junction is tested against PMOS risk." style="width:100%;min-width:560px;height:auto;display:block"><g fill="none" stroke-linecap="round"><path d="M70 130 H570" stroke="var(--line)" stroke-width="2"/><path d="M110 124 Q175 58 240 124" stroke="var(--accent)" stroke-width="3"/><path d="M320 124 Q385 58 450 124" stroke="var(--accent)" stroke-width="3"/><path d="M110 118 Q280 -20 450 118" stroke="var(--warn)" stroke-width="3" stroke-dasharray="7 6"/></g><g stroke="var(--line)" stroke-width="1.5"><rect x="30" y="112" width="80" height="36" rx="5" fill="var(--surface)"/><rect x="240" y="112" width="80" height="36" rx="5" fill="var(--surface)"/><rect x="450" y="112" width="80" height="36" rx="5" fill="var(--surface)"/></g><g fill="var(--muted)" font-size="13" text-anchor="middle"><text x="70" y="135">exon 1</text><text x="280" y="135">exon 2</text><text x="490" y="135">exon 3</text></g><g font-size="13" fill="var(--muted)"><path d="M30 18 H62" stroke="var(--accent)" stroke-width="3"/><text x="70" y="23">junctions used when exon 2 is included</text><path d="M350 18 H382" stroke="var(--warn)" stroke-width="3" stroke-dasharray="7 6"/><text x="390" y="23">junction used when exon 2 is skipped</text></g><path d="M226 148 V182" stroke="var(--fg)" stroke-width="1.5"/><circle cx="226" cy="188" r="6" fill="var(--fg)"/><text x="226" y="212" font-size="13" text-anchor="middle" fill="var(--muted)">genetic variant near the splice site</text><g font-size="13" fill="var(--muted)"><text x="400" y="190">predicted use of each junction,</text><text x="400" y="208">tested against PMOS risk</text></g></svg></div></div>
   </section>
@@ -74,36 +77,32 @@
     <div class="two">
       <div class="prose rv">
         <p>PMOS genetics has been studied much less in some groups, including African and Latino/Admixed American populations. The scan itself uses published summary statistics. All of Us, which includes women from many ancestry groups, is the check: do the splicing associations point the same way in an independent, diverse cohort whose PMOS status comes from health records?</p>
-        <p class="m">Each dot below stands for about 150 women in the All of Us analysis, and all of them start out together as one sphere you can drag to spin. Press the button to separate them into the six ancestry groups examined. Rings mark women with PCOS.</p>
+        <p class="m">Each dot below stands for about 150 women in the All of Us analysis, and all of them start out together as one sphere you can drag to spin. Press the button to separate them into the six ancestry groups examined. Rings mark women with PMOS.</p>
       </div>
       
     </div>
-    <div class="cohort-wrap rv"><canvas id="cohort" role="img" aria-label="Dots sized to the number of women measured in each of six ancestry groups: European, Admixed American, African, East Asian, South Asian and Middle Eastern, with a few in each group ringed as having PCOS"></canvas></div>
-    <p class="ill rv" style="margin-top:12px">The analysis includes 4,768 cases and 283,890 controls. Dot counts are proportional to the women measured in each group (cases plus controls). Rings show PCOS cases at each group’s own rate, rounded up to at least one ring so every group is visible; the key lists the exact counts.</p>
+    <div class="cohort-wrap rv"><canvas id="cohort" role="img" aria-label="Dots sized to the number of women measured in each of six ancestry groups: European, Admixed American, African, East Asian, South Asian and Middle Eastern, with a few in each group ringed as having PMOS"></canvas></div>
+    <p class="ill rv" style="margin-top:12px">The analysis includes 4,768 cases and 283,890 controls. Dot counts are proportional to the women measured in each group (cases plus controls). Rings show PMOS cases at each group’s own rate, rounded up to at least one ring so every group is visible; the key lists the exact counts.</p>
   </section>
 
-  <section id="next" data-nav="Next">
+  <section id="next" data-nav="What comes next">
     <div class="sec-head rv">
-      <p class="label">Next</p>
-      <h2>The questions I am working on now</h2>
+      <p class="label">What comes next</p>
+      <h2>Testing the leads in the lab</h2>
     </div>
-    <div class="qgrid rv">
-      <div class="qcard"><span class="n">01</span><h3>Splicing beyond expression</h3><p>Which splicing associations remain after conditioning on the predicted expression of the same gene, and how often do the two layers disagree?</p></div>
-      <div class="qcard"><span class="n">02</span><h3>Mechanism</h3><p>At each locus, do PMOS risk and splicing share one causal variant, or are two different variants involved?</p></div>
-      <div class="qcard"><span class="n">03</span><h3>Replication</h3><p>Do the associations point the same way in All of Us, and how much could shared participants between cohorts explain?</p></div>
+    <div class="prose rv">
+      <p>These are leads, not proven causes. We predicted splicing from genetic data and did not measure it in patients. The next step is to test the strongest candidates in the lab, starting with DENND1A in the ovarian cells that make androgens.</p>
     </div>
-    <div class="converge rv" aria-hidden="true"><i class="flow"></i></div>
-    <div class="converge rv"><div class="hub">PMOS genetics<small>splicing · expression · replication</small></div></div>
   </section>
 
   <section id="status" data-nav="Status">
     <div class="sec-head rv">
       <p class="label">Status</p>
-      <h2>Results so far</h2>
+      <h2>Where the work stands</h2>
     </div>
     <div class="placeholder rv">
-      <strong>Analysis in progress.</strong>
-      <p>A manuscript is in preparation. Figures and numbers will be added here once they have been reviewed and cleared.</p>
+      <strong>Manuscript in preparation.</strong>
+      <p>Figures and further results will be added here once they have been reviewed and cleared.</p>
     </div>
   </section>
 
@@ -122,14 +121,14 @@
       <p class="addr"><a href="mailto:abogonie@g.ucla.edu">abogonie@g.ucla.edu</a></p>
     </div>
     <footer>
-      <span>© 2026 Aleksander Bogoniewski · <a href="index.html">Home</a> · <a href="agat.html">AGAT</a> · <a href="gamt.html">GAMT</a> · <a href="slc6a8.html">SLC6A8</a> · <a href="pcos.html">PCOS</a></span>
+      <span>© 2026 Aleksander Bogoniewski · <a href="index.html">Home</a> · <a href="agat.html">AGAT</a> · <a href="gamt.html">GAMT</a> · <a href="slc6a8.html">SLC6A8</a> · <a href="pcos.html">PMOS</a></span>
       <span>For education only. This site is not medical advice.</span>
     </footer>
   </section>
 </main>
-<script src="site.js?v=20261231a" defer></script>
-<script src="subnav.js?v=20261231a" defer></script>
-<script src="pcos.js?v=20261231a" defer></script>
+<script src="site.js?v=20261231b" defer></script>
+<script src="subnav.js?v=20261231b" defer></script>
+<script src="pcos.js?v=20261231b" defer></script>
 <script data-goatcounter="https://abogonie.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
