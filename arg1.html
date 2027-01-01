@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Arginase 1 deficiency: carrier frequency of ARG1 variants by genetic ancestry in All of Us and gnomAD, and how ancestry weighting reconciles genomic and newborn screening estimates.">
+<meta name="theme-color" content="#1d5bd8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='9' fill='%231d5bd8'/%3E%3C/svg%3E">
+<style>html{color-scheme:light}body{margin:0}img{max-width:100%}</style>
+<title>Arginase 1 · Aleksander Bogoniewski</title>
+<link rel="canonical" href="https://abogonie.github.io/arg1.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Arginase 1 · Aleksander Bogoniewski">
+<meta property="og:description" content="Arginase 1 deficiency: carrier frequency of ARG1 variants by genetic ancestry in All of Us and gnomAD, and how ancestry weighting reconciles genomic and newborn screening estimates.">
+<meta property="og:url" content="https://abogonie.github.io/arg1.html">
+<meta property="og:image" content="https://abogonie.github.io/img/organoid.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,700;1,8..60,600&display=swap">
+<link rel="stylesheet" href="style.css?v=20261231c">
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html"><i></i>Aleksander Bogoniewski</a>
+    <nav class="links" aria-label="Pages">
+      <a href="index.html">Home</a>
+      <div class="dd"><button class="dd-btn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="dd0">Creatine<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        <div class="dd-menu" id="dd0"><a href="agat.html">AGAT</a><a href="gamt.html">GAMT</a><a href="slc6a8.html">SLC6A8</a><a href="creatine-map.html">Cerebral creatine map</a></div></div>
+      <div class="dd on"><button class="dd-btn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="dd1">Urea cycle disorders<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        <div class="dd-menu" id="dd1"><a href="arg1.html" aria-current="page">Arginase 1</a></div></div>
+      <div class="dd"><button class="dd-btn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="dd2">Reproductive health<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        <div class="dd-menu" id="dd2"><a href="pcos.html">PMOS</a></div></div>
+      <button class="theme" id="theme" type="button" aria-label="Switch between light and dark">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+  <div class="page-hero hero2">
+<div class="ph-text">
+<p class="label">Urea cycle disorders</p>
+<h1>Arginase 1 deficiency: genomes and newborn screening agree once ancestry is counted</h1>
+<p class="lede">Arginase 1 is the last enzyme of the urea cycle. Without it, arginine builds up in the blood, and children develop stiff legs, developmental delay and seizures. Newborn screening finds about 1 case per million births, while earlier genomic estimates were much lower. We asked whether carrier frequency differs by genetic ancestry.</p>
+</div>
+<aside class="hero-card" aria-label="Key numbers"><div class="hs"><b>1 in 1,229 to 1 in 639</b><span>Carrier frequency of qualifying <span class="gene">ARG1</span> variants in All of Us, depending on how strictly variants are classified.</span></div><div class="hs"><b>1 in 466 and 1 in 2,712</b><span>Established pathogenic carrier frequency in admixed American and European participants.</span></div><div class="hs"><b>3.1 and 3.2 cases per year</b><span>Predicted after weighting to the ancestry of US births, and observed by newborn screening (26 cases in 29.1 million births).</span></div></aside>
+  </div>
+
+  <section>
+    <div class="rv" style="display:grid;gap:18px"><div class="notice rv" role="note"><span aria-hidden="true">●</span><span><b>Unpublished.</b> This is a manuscript we are about to post as a preprint. It has not been peer reviewed. Only summary numbers and animations are shown here, and the figures are held back until the preprint is posted.</span></div></div>
+  </section>
+
+  <section id="the-disease" data-nav="The disease">
+    <div class="sec-head rv">
+      <p class="label">The disease</p>
+      <h2>What happens when arginase 1 is missing</h2>
+    </div>
+    <div class="prose rv">
+      <p><span class="gene">ARG1</span> (6q23.2) encodes the enzyme that splits arginine into ornithine and urea in the last step of the urea cycle. Unlike most urea cycle disorders, arginase 1 deficiency rarely causes high ammonia in the newborn. Children instead develop progressive spastic diplegia (stiff, scissoring legs), developmental delay or regression and seizures, with persistently high plasma arginine.</p>
+      <p>A low-protein diet and essential amino acid supplements lower arginine. The enzyme replacement therapy pegzilarginase received accelerated FDA approval in February 2026. Neurological damage that has already happened is only partly reversed, so the age at diagnosis matters. Arginine is also the starting material for AGAT, the first enzyme of <a href="agat.html">creatine synthesis</a>.</p>
+    </div>
+    <div class="panel rv" style="margin-top:24px"><h3>The urea cycle with and without ARG1</h3><p class="sub">Each dot is a nitrogen-carrying molecule moving around the cycle. Switch to the deficiency to see arginine pile up behind the missing step.</p><div data-chart="ureacycle"></div></div>
+  </section>
+
+  <section id="why-estimates-differ" data-nav="Why estimates differ">
+    <div class="sec-head rv">
+      <p class="label">The question</p>
+      <h2>Screening and genomes have disagreed for more than a decade</h2>
+    </div>
+    <div class="prose rv">
+      <p>US newborn screening found 26 confirmed cases among 29,107,011 births between 1999 and 2015, or 0.9 per million. Estimates from gene databases range from 1 in 141,331 to 1 in 34,602,076 births, depending on which variants are counted as causal. All of them came from databases in which people of European ancestry are over-represented, and none could test whether carrier frequency differs among ancestry groups in a second, more diverse cohort.</p>
+      <p>We analyzed <span class="gene">ARG1</span> in 535,662 genomes from the All of Us Research Program and 807,162 people in gnomAD v4.1. Variants were sorted into three nested tiers: established pathogenic, predicted loss of function, and predicted damaging.</p>
+    </div>
+    <div class="tierbox rv">
+      <h3 class="tb-title">Variants counted in each tier</h3>
+      <div class="grid trio">
+        <div class="card"><span class="label">Tier 1</span><h3>Established pathogenic</h3><p>54 variants in All of Us and 68 in gnomAD. Includes 19 variants added by literature curation that ClinVar did not list as pathogenic.</p></div>
+        <div class="card"><span class="label">Tier 2 · adds to tier 1</span><h3>Predicted loss of function</h3><p>34 variants in All of Us and 33 in gnomAD. Most have no ClinVar entry.</p></div>
+        <div class="card"><span class="label">Tier 3 · adds to tiers 1 and 2</span><h3>Predicted damaging</h3><p>83 variants in All of Us and 121 in gnomAD, chosen by computer prediction of damage (REVEL, SpliceAI).</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ancestry" data-nav="Ancestry">
+    <div class="sec-head rv">
+      <p class="label">Carrier frequency</p>
+      <h2>Carrier frequency varies up to sixfold between ancestry groups</h2>
+    </div>
+    <div class="panel rv"><h3>ARG1 carrier frequency by genetic ancestry, All of Us</h3><div data-chart="arg-ancestry"></div></div>
+    <div class="prose rv" style="margin-top:24px">
+      <p>Carrier frequency in All of Us was higher than in gnomAD v4 in every tier, by a factor of 1.34 to 1.45. The two cohorts differ in ancestry: gnomAD v4 is about 79% European by allele number and All of Us is 53%. Within the African, admixed American and European groups, the two cohorts did not differ in any tier (p = 0.054 to 0.84). The overall difference comes from who is in each cohort, not from the frequency of the alleles in any one population.</p>
+    </div>
+  </section>
+
+  <section id="newborn-screening" data-nav="Newborn screening">
+    <div class="sec-head rv">
+      <p class="label">Newborn screening</p>
+      <h2>Weighting by the ancestry of US births closes the gap</h2>
+    </div>
+    <div class="prose rv">
+      <p>Neither cohort looks like the ancestry mix of US births. Admixed American births make up 26.3% of US births, against 18.2% of All of Us participants and about 4% of gnomAD v4 alleles. Each ancestry group&#8217;s prevalence was therefore weighted by its share of US births.</p>
+    </div>
+    <div class="split" style="margin-top:24px">
+      <div class="panel rv"><h3>Share of admixed American people</h3><p class="sub">The group with the highest carrier frequency is under-represented in both cohorts.</p><div data-chart="arg-share"></div></div>
+      <div class="panel rv" style="min-width:0"><h3>Predicted and observed cases among 29.1 million screened births</h3><div data-chart="arg-cases"></div></div>
+    </div>
+    <div class="prose rv" style="margin-top:24px">
+      <p>After weighting, the most inclusive estimate predicted 3.1 cases per year (0.85 affected births per million; 95% CI 2.66 to 3.51 per year), or 24.8 cases among the screened births against 26 observed (observed/expected 1.05; exact Poisson test, p = 0.86). Established pathogenic variants alone account for about 40% of the cases found by screening. Admixed American births contribute 83% of the weighted tier 1 estimate.</p>
+      <p>The result held across 189 combinations of admixed American shares (15% to 35% of births) and African shares (10% to 18%). The most inclusive estimate stayed consistent with screening in all of them, while the two narrower tiers stayed below it.</p>
+    </div>
+  </section>
+
+  <section id="variants" data-nav="Variants">
+    <div class="sec-head rv">
+      <p class="label">Recurrent variants</p>
+      <h2>A few variants carry much of the difference between groups</h2>
+    </div>
+    <div class="panel rv"><h3>The five most common established pathogenic variants in All of Us</h3><p class="sub">Carriers among 535,662 participants. Together they account for 35.2% of tier 1 and 2 alleles; the other 83 variants, each with fewer than 20 carriers, account for 64.8%.</p><div data-chart="arg-variants"></div></div>
+    <div class="prose rv" style="margin-top:24px">
+      <p>Individual ancestry cannot be exported from All of Us, so gnomAD v4 was used to locate these variants. Three were seen only or almost only in admixed American people, and c.272dup only in African people. The patient literature fits this pattern: p.(Arg21Ter) is homozygous in all seven known Portuguese patients and is the most frequent variant in Mexican patients with the disease (27.7%). Two of the five, c.612C>A and c.272dup, have not been reported in a patient.</p>
+      <p>Because 65% of alleles came from variants carried by fewer than 20 participants each, a genotyping panel designed from European data would miss much of the risk. Biochemical screening followed by sequencing of the whole gene suits this disorder better.</p>
+    </div>
+  </section>
+
+  <section id="carriers" data-nav="Carriers">
+    <div class="sec-head rv">
+      <p class="label">Carriers</p>
+      <h2>Heterozygous carriers show no detectable biochemical difference</h2>
+    </div>
+    <div class="panel rv"><h3>Blood urea nitrogen, carriers vs non-carriers</h3><p class="sub">Percent difference among 268,545 participants without chronic kidney disease. Bars show 95% confidence intervals.</p><div data-chart="arg-bun"></div></div>
+    <div class="prose rv" style="margin-top:24px">
+      <p>The intervals exclude a difference larger than about 5%, and liver enzymes did not differ in any tier. Total bilirubin (5.1% lower in tier 1+2+3) and serum creatinine (2.1% to 2.7% higher) were nominally different but did not survive correction for 18 tests. No participant carried two tier 1 alleles. In the broader tiers, fewer than 20 participants carried two qualifying alleles; fewer than 20 of them had health records, and none had a diagnosis code for a urea cycle disorder, spastic diplegia, intellectual disability, developmental delay, epilepsy or encephalopathy.</p>
+    </div>
+  </section>
+
+  <section id="status" data-nav="Status">
+    <div class="sec-head rv">
+      <p class="label">Status</p>
+      <h2>Where the work stands</h2>
+    </div>
+    <div class="placeholder rv">
+      <strong>Preprint coming.</strong>
+      <p>The manuscript is complete and about to be posted. The figures, tables and analysis code will be linked here when it is.</p>
+    </div>
+  </section>
+
+  <section id="connected-work" data-nav="Connected work">
+    <div class="sec-head rv">
+      <p class="label">Connected work</p>
+      <h2>The same framework, applied elsewhere</h2>
+      <p>Variants were classified with the framework we developed for the cerebral creatine deficiency syndromes.</p>
+    </div>
+    <div class="nextlinks rv"><a class="btn" href="index.html#top">All projects</a><a class="btn" href="agat.html">AGAT deficiency</a><a class="btn" href="gamt.html">GAMT deficiency</a><a class="btn" href="slc6a8.html">SLC6A8 and creatine transport</a></div>
+  </section>
+
+  <section id="contact" style="padding-top:0">
+    <div class="contact rv">
+      <p class="label" style="color:inherit;opacity:.8">Get in touch</p>
+      <h2>Contact</h2>
+      <p class="addr"><a href="mailto:abogonie@g.ucla.edu">abogonie@g.ucla.edu</a></p>
+    </div>
+    <footer>
+      <span>© 2026 Aleksander Bogoniewski · <a href="index.html">Home</a> · <a href="agat.html">AGAT</a> · <a href="gamt.html">GAMT</a> · <a href="slc6a8.html">SLC6A8</a> · <a href="creatine-map.html">Creatine map</a> · <a href="arg1.html">Arginase 1</a> · <a href="pcos.html">PMOS</a></span>
+      <span>For education only. This site is not medical advice.</span>
+    </footer>
+  </section>
+</main>
+<script src="site.js?v=20261231c" defer></script>
+<script src="subnav.js?v=20261231c" defer></script>
+<script src="arg1.js?v=20261231c" defer></script>
+<script data-goatcounter="https://abogonie.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
