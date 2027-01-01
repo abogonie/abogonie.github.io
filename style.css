@@ -1072,3 +1072,13 @@ img, svg, video, canvas { max-width: 100%; }
 .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: 20px; align-items: start; }
 @media (max-width: 860px) { .split { grid-template-columns: minmax(0, 1fr); } }
 .dd-menu::before { content: ""; position: absolute; left: 0; right: 0; top: -14px; height: 14px; }
+
+/* v10: home research-areas panel in the hero */
+.areas-panel { display: grid; gap: 0; padding: 6px clamp(16px, 2vw, 26px); align-content: center; }
+.areas-panel a { display: grid; gap: 4px; padding: 18px 0; text-decoration: none; color: var(--hero-ink); border-top: 1px solid rgba(255, 255, 255, .16); }
+.areas-panel a:first-child { border-top: 0; }
+.areas-panel .ap-k { font: 600 .72rem/1 var(--font-ui); letter-spacing: .12em; text-transform: uppercase; color: var(--hero-acc); }
+.areas-panel b { font: 700 clamp(1.15rem, 1.8vw, 1.45rem)/1.25 var(--font-display); color: #fff; }
+.areas-panel a > span:last-child { color: var(--hero-mute); font-size: .9rem; line-height: 1.5; }
+.areas-panel a:hover b { text-decoration: underline; text-underline-offset: 3px; }
+.areas-panel { align-self: center; }

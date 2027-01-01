@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Research by Aleksander Bogoniewski on iPSC-derived neurons, cerebral organoids and creatine deficiency (GAMT).">
+<meta name="description" content="Research by Aleksander Bogoniewski: human cell models and population genetics of creatine deficiency, arginase 1 deficiency and PMOS.">
 <meta name="theme-color" content="#1d5bd8">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='9' fill='%231d5bd8'/%3E%3C/svg%3E">
 <style>html{color-scheme:light}body{margin:0}img{max-width:100%}</style>
@@ -12,14 +12,14 @@
 <link rel="canonical" href="https://abogonie.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Aleksander Bogoniewski">
-<meta property="og:description" content="Research by Aleksander Bogoniewski on iPSC-derived neurons, cerebral organoids and creatine deficiency (GAMT).">
+<meta property="og:description" content="Research by Aleksander Bogoniewski: human cell models and population genetics of creatine deficiency, arginase 1 deficiency and PMOS.">
 <meta property="og:url" content="https://abogonie.github.io/">
 <meta property="og:image" content="https://abogonie.github.io/img/organoid.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,700;1,8..60,600&display=swap">
-<link rel="stylesheet" href="style.css?v=20261231d">
+<link rel="stylesheet" href="style.css?v=20261231f">
 </head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
@@ -61,7 +61,7 @@
     <nav class="links" aria-label="Pages">
       <a href="index.html" aria-current="page">Home</a>
       <div class="dd"><button class="dd-btn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="dd0">Creatine<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
-        <div class="dd-menu" id="dd0"><a href="agat.html">AGAT</a><a href="gamt.html">GAMT</a><a href="slc6a8.html">SLC6A8</a><a href="creatine-map.html">Cerebral creatine map</a></div></div>
+        <div class="dd-menu" id="dd0"><a href="creatine.html">Overview</a><a href="agat.html">AGAT</a><a href="gamt.html">GAMT</a><a href="slc6a8.html">SLC6A8</a><a href="creatine-map.html">Cerebral creatine map</a></div></div>
       <div class="dd"><button class="dd-btn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="dd1">Urea cycle disorders<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
         <div class="dd-menu" id="dd1"><a href="arg1.html">Arginase 1</a></div></div>
       <div class="dd"><button class="dd-btn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="dd2">Reproductive health<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
@@ -77,8 +77,8 @@
   <div class="hero hero-band">
     <div class="hero-main">
       <p class="hero-kicker">Neuroscience · UCLA</p>
-      <h1>Modeling creatine deficiency in the developing <em>human</em> brain.</h1>
-      <p class="lede">Cerebral creatine deficiency syndromes (CCDS) are inborn errors of creatine synthesis (AGAT and GAMT) and transport (SLC6A8). Patients present with intellectual disability, epilepsy and developmental delay because the brain cannot make or take up creatine, its energy reserve. I model these disorders in patient-derived and CRISPR-edited iPSCs, NGN2 cortical neurons and cerebral organoids, and pair the models with population genetics.</p>
+      <h1>Human cell models and population genetics of inherited metabolic disease.</h1>
+      <p class="lede">I work on rare metabolic disorders that affect the brain. The main project is cerebral creatine deficiency, modeled in patient-derived iPSC neurons and cerebral organoids. The same population genetics approach, using All of Us and gnomAD, is applied to arginase 1 deficiency, a urea cycle disorder, and to PMOS, a common condition in women.</p>
       <div class="first">
         <ul>
           <li>The first isogenic human iPSC-derived neuron model of GAMT deficiency.</li>
@@ -86,170 +86,42 @@
         </ul>
       </div>
       <div class="cta-row">
-        <a class="btn primary" href="#projects">See the projects</a>
-        <a class="btn" href="#research">Lab research</a>
+        <a class="btn primary" href="#areas">Research areas</a>
+        <a class="btn" href="creatine.html#research">Creatine models</a>
         <a class="btn" href="https://www.medrxiv.org/content/10.64898/2026.12.29.26371717v1" target="_blank" rel="noopener">Read the preprint</a>
         <a class="btn" href="https://scholar.google.com/citations?user=MNiEL0IAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
       </div>
     </div>
-    <figure class="hero-mol" aria-label="Figure: the creatine pathway, with the three genes and the deficiency each one causes">
-      <svg id="hf" viewBox="0 0 480 690" role="img" aria-label="Arginine and glycine are joined by AGAT (GATM) to make guanidinoacetate and ornithine. GAMT uses S-adenosylmethionine to methylate guanidinoacetate into creatine, leaving S-adenosylhomocysteine. Creatine slowly and spontaneously cyclizes to creatinine, a side product. The SLC6A8 transporter carries creatine into brain cells, where it is stored as phosphocreatine, used to regenerate ATP on demand, or acts in synaptic signaling, a proposed role.">
-        <path class="fg-mem" d="M24 378 H456"/>
-        <path class="fg-cell" d="M40 418 Q40 404 54 404 H426 Q440 404 440 418 V652 Q440 668 424 668 H56 Q40 668 40 652 Z"/>
-        <text x="58" y="428" class="fg-n" style="font-size:14px">Brain cells</text>
-        <g class="hx" aria-hidden="true"><path d="M125.0 40.0 L125.2 44.6 L125.8 49.0 L126.8 53.1 L128.2 56.9 L129.9 60.5 L132.0 63.8 L134.3 66.9 L137.0 69.8 L139.8 72.5 L143.0 75.0 L146.3 77.4 L149.8 79.6 L153.5 81.6 L157.4 83.6 L161.4 85.4 L165.5 87.2 L169.7 88.8 L173.9 90.4 L178.2 92.0 L182.5 93.5 L186.8 95.0 L191.1 96.5 L195.3 98.0 L199.5 99.5 L203.6 101.0 L207.6 102.6 L211.5 104.3 L215.2 106.0 L218.7 107.8 L222.0 109.8 L225.2 111.8 L228.0 114.0 L230.7 116.3 L233.0 118.8 L235.1 121.5 L236.8 124.3 L238.2 127.4 L239.2 130.7 L239.8 134.2 L240.0 138.0" class="hx-o"/><path d="M355.0 40.0 L354.8 44.6 L354.2 49.0 L353.2 53.1 L351.8 56.9 L350.1 60.5 L348.0 63.8 L345.7 66.9 L343.0 69.8 L340.2 72.5 L337.0 75.0 L333.7 77.4 L330.2 79.6 L326.5 81.6 L322.6 83.6 L318.6 85.4 L314.5 87.2 L310.3 88.8 L306.1 90.4 L301.8 92.0 L297.5 93.5 L293.2 95.0 L288.9 96.5 L284.7 98.0 L280.5 99.5 L276.4 101.0 L272.4 102.6 L268.5 104.3 L264.8 106.0 L261.3 107.8 L258.0 109.8 L254.8 111.8 L252.0 114.0 L249.3 116.3 L247.0 118.8 L244.9 121.5 L243.2 124.3 L241.8 127.4 L240.8 130.7 L240.2 134.2 L240.0 138.0" class="hx-o"/><path d="M240 130 L240 410" class="hx-o"/><path d="M290 136 L372 136" class="hx-o"/><path d="M108 264 L190 264" class="hx-o"/><path d="M290 264 L372 264" class="hx-o"/><path d="M330 332 L410 332" class="hx-o"/><path d="M240 404 L240 432" class="hx-o"/><path d="M240.0 432.0 L239.7 434.6 L238.9 437.2 L237.7 439.6 L235.9 441.9 L233.8 444.1 L231.2 446.3 L228.2 448.4 L224.9 450.4 L221.3 452.4 L217.3 454.3 L213.1 456.2 L208.7 458.1 L204.0 460.0 L199.1 461.9 L194.1 463.9 L189.0 465.8 L183.7 467.8 L178.3 469.8 L172.9 471.9 L167.5 474.0 L162.1 476.2 L156.7 478.5 L151.3 480.9 L146.0 483.4 L140.9 486.0 L135.9 488.8 L131.0 491.6 L126.3 494.7 L121.9 497.8 L117.7 501.2 L113.7 504.7 L110.1 508.4 L106.8 512.3 L103.8 516.4 L101.2 520.8 L99.1 525.3 L97.3 530.1 L96.1 535.1 L95.3 540.4 L95.0 546.0" class="hx-o"/><path d="M240 432 L240 546" class="hx-o"/><path d="M240.0 432.0 L240.3 434.6 L241.1 437.2 L242.3 439.6 L244.1 441.9 L246.2 444.1 L248.8 446.3 L251.8 448.4 L255.1 450.4 L258.7 452.4 L262.7 454.3 L266.9 456.2 L271.3 458.1 L276.0 460.0 L280.9 461.9 L285.9 463.9 L291.0 465.8 L296.3 467.8 L301.7 469.8 L307.1 471.9 L312.5 474.0 L317.9 476.2 L323.3 478.5 L328.7 480.9 L334.0 483.4 L339.1 486.0 L344.1 488.8 L349.0 491.6 L353.7 494.7 L358.1 497.8 L362.3 501.2 L366.3 504.7 L369.9 508.4 L373.2 512.3 L376.2 516.4 L378.8 520.8 L380.9 525.3 L382.7 530.1 L383.9 535.1 L384.7 540.4 L385.0 546.0" class="hx-o"/><path d="M125.0 40.0 L125.2 44.6 L125.8 49.0 L126.8 53.1 L128.2 56.9 L129.9 60.5 L132.0 63.8 L134.3 66.9 L137.0 69.8 L139.8 72.5 L143.0 75.0 L146.3 77.4 L149.8 79.6 L153.5 81.6 L157.4 83.6 L161.4 85.4 L165.5 87.2 L169.7 88.8 L173.9 90.4 L178.2 92.0 L182.5 93.5 L186.8 95.0 L191.1 96.5 L195.3 98.0 L199.5 99.5 L203.6 101.0 L207.6 102.6 L211.5 104.3 L215.2 106.0 L218.7 107.8 L222.0 109.8 L225.2 111.8 L228.0 114.0 L230.7 116.3 L233.0 118.8 L235.1 121.5 L236.8 124.3 L238.2 127.4 L239.2 130.7 L239.8 134.2 L240.0 138.0" class="hx-i clr" stroke="#1b4170"/><path d="M355.0 40.0 L354.8 44.6 L354.2 49.0 L353.2 53.1 L351.8 56.9 L350.1 60.5 L348.0 63.8 L345.7 66.9 L343.0 69.8 L340.2 72.5 L337.0 75.0 L333.7 77.4 L330.2 79.6 L326.5 81.6 L322.6 83.6 L318.6 85.4 L314.5 87.2 L310.3 88.8 L306.1 90.4 L301.8 92.0 L297.5 93.5 L293.2 95.0 L288.9 96.5 L284.7 98.0 L280.5 99.5 L276.4 101.0 L272.4 102.6 L268.5 104.3 L264.8 106.0 L261.3 107.8 L258.0 109.8 L254.8 111.8 L252.0 114.0 L249.3 116.3 L247.0 118.8 L244.9 121.5 L243.2 124.3 L241.8 127.4 L240.8 130.7 L240.2 134.2 L240.0 138.0" class="hx-i clr" stroke="#1b4170"/><path d="M240 130 L240 410" class="hx-i clr" stroke="#1b4170"/><path d="M290 136 L372 136" class="hx-i clr" stroke="#1b4170"/><path d="M108 264 L190 264" class="hx-i clr" stroke="#1b4170"/><path d="M290 264 L372 264" class="hx-i clr" stroke="#1b4170"/><path d="M330 332 L410 332" class="hx-i clr" stroke="#1b4170"/><path d="M240 404 L240 432" class="hx-i" stroke="#ff5c5c"/><path d="M240.0 432.0 L239.7 434.6 L238.9 437.2 L237.7 439.6 L235.9 441.9 L233.8 444.1 L231.2 446.3 L228.2 448.4 L224.9 450.4 L221.3 452.4 L217.3 454.3" class="hx-i" stroke="#ffa63d"/><path d="M217.3 454.3 L213.1 456.2 L208.7 458.1 L204.0 460.0 L199.1 461.9 L194.1 463.9 L189.0 465.8" class="hx-i" stroke="#ffd84a"/><path d="M189.0 465.8 L183.7 467.8 L178.3 469.8 L172.9 471.9 L167.5 474.0 L162.1 476.2 L156.7 478.5" class="hx-i" stroke="#5ed67a"/><path d="M156.7 478.5 L151.3 480.9 L146.0 483.4 L140.9 486.0 L135.9 488.8 L131.0 491.6 L126.3 494.7" class="hx-i" stroke="#4ac3ff"/><path d="M126.3 494.7 L121.9 497.8 L117.7 501.2 L113.7 504.7 L110.1 508.4 L106.8 512.3 L103.8 516.4" class="hx-i" stroke="#b07cff"/><path d="M103.8 516.4 L101.2 520.8 L99.1 525.3 L97.3 530.1 L96.1 535.1 L95.3 540.4 L95.0 546.0" class="hx-i" stroke="#ff5c5c"/><path d="M240 432 L240 463.4" class="hx-i" stroke="#ffa63d"/><path d="M240 463.4 L240 494.7" class="hx-i" stroke="#ffd84a"/><path d="M240 494.7 L240 526" class="hx-i" stroke="#5ed67a"/><path d="M240 526 L240 546" class="hx-i" stroke="#4ac3ff"/><path d="M240.0 432.0 L240.3 434.6 L241.1 437.2 L242.3 439.6 L244.1 441.9 L246.2 444.1 L248.8 446.3 L251.8 448.4 L255.1 450.4 L258.7 452.4 L262.7 454.3" class="hx-i" stroke="#b07cff"/><path d="M262.7 454.3 L266.9 456.2 L271.3 458.1 L276.0 460.0 L280.9 461.9 L285.9 463.9 L291.0 465.8" class="hx-i" stroke="#ff5c5c"/><path d="M291.0 465.8 L296.3 467.8 L301.7 469.8 L307.1 471.9 L312.5 474.0 L317.9 476.2 L323.3 478.5" class="hx-i" stroke="#ffa63d"/><path d="M323.3 478.5 L328.7 480.9 L334.0 483.4 L339.1 486.0 L344.1 488.8 L349.0 491.6 L353.7 494.7" class="hx-i" stroke="#ffd84a"/><path d="M353.7 494.7 L358.1 497.8 L362.3 501.2 L366.3 504.7 L369.9 508.4 L373.2 512.3 L376.2 516.4" class="hx-i" stroke="#5ed67a"/><path d="M376.2 516.4 L378.8 520.8 L380.9 525.3 L382.7 530.1 L383.9 535.1 L384.7 540.4 L385.0 546.0" class="hx-i" stroke="#4ac3ff"/><circle cx="240" cy="432" r="9" class="hx-hub"/><line id="gate0" x1="240" y1="432" x2="240" y2="446" class="hx-gate"/></g>
-        <rect x="50" y="14" width="150" height="40" rx="10" fill="#8b5cf6"/><text x="125.0" y="39.0" text-anchor="middle" class="fg-n">Arginine</text><rect x="280" y="14" width="150" height="40" rx="10" fill="#e0529c"/><text x="355.0" y="39.0" text-anchor="middle" class="fg-n">Glycine</text>
-        <g id="hf-balls"></g>
-        <rect x="150" y="186" width="180" height="42" rx="10" fill="#c2622a"/><text x="240.0" y="207.0" text-anchor="middle" class="fg-n">Guanidinoacetate</text><text x="240.0" y="222.0" text-anchor="middle" class="fg-s">GAA</text>
-        <rect x="150" y="312" width="180" height="40" rx="10" fill="#2f7be0"/><text x="240.0" y="337.0" text-anchor="middle" class="fg-n">Creatine</text>
-        <a href="agat.html" class="fg-pill"><rect x="178" y="122" width="124" height="28" rx="14"/><text x="240" y="141" text-anchor="middle">AGAT (GATM)</text></a><a href="gamt.html" class="fg-pill"><rect x="178" y="250" width="124" height="28" rx="14"/><text x="240" y="269" text-anchor="middle">GAMT</text></a><a href="slc6a8.html" class="fg-pill"><rect x="178" y="364" width="124" height="28" rx="14"/><text x="240" y="383" text-anchor="middle">SLC6A8</text></a>
-        <text x="380" y="140" class="fg-s2">Ornithine</text><text x="102" y="268" text-anchor="end" class="fg-s2">SAM</text><text x="380" y="268" class="fg-s2">SAH</text><text x="416" y="336" class="fg-s2">Creatinine</text>
-        <rect x="224" y="398" width="32" height="12" rx="3" class="hx-collar"/>
-        <g class="hx-bins"><path d="M43 552 V614 Q43 624 53 624 H137 Q147 624 147 614 V552" class="hx-bin" stroke="#9b8cff"/><text x="95" y="642" text-anchor="middle" class="fg-b" fill="#9b8cff">Phosphocreatine</text><text x="95" y="656" text-anchor="middle" class="fg-s">energy store (CK)</text><path d="M188 552 V614 Q188 624 198 624 H282 Q292 624 292 614 V552" class="hx-bin" stroke="#f5c542"/><text x="240" y="642" text-anchor="middle" class="fg-b" fill="#f5c542">ATP on demand</text><text x="240" y="656" text-anchor="middle" class="fg-s">PCr + ADP → ATP</text><path d="M333 552 V614 Q333 624 343 624 H427 Q437 624 437 614 V552" class="hx-bin" stroke="#ff9f5a"/><text x="385" y="642" text-anchor="middle" class="fg-b" fill="#ff9f5a">Synaptic signaling</text><text x="385" y="656" text-anchor="middle" class="fg-s">proposed role</text></g>
-      </svg>
-      <figcaption>Three genes, three disorders. Select a gene to read about it. Schematic: the split between routes is illustrative, and synaptic signaling is a proposed role.
-        <span class="hf-key"><span class="k"><i style="background:#8b5cf6"></i>arginine</span> <span class="k"><i style="background:#e0529c"></i>glycine</span> <span class="k"><i style="background:#c2622a"></i>GAA</span> <span class="k"><i style="background:#2f7be0"></i>creatine</span> <span class="k"><i style="background:#9b8cff"></i>phosphocreatine</span> <span class="k"><i style="background:#f5c542"></i>ATP</span> <span class="k"><i style="background:#9ccc3c"></i>ornithine</span> <span class="k"><i style="background:#e9d5ff"></i>SAM</span> <span class="k"><i style="background:#94a3b8"></i>SAH</span> <span class="k"><i style="background:#3ecfb8"></i>creatinine (side product)</span></span></figcaption>
+    <figure class="hero-mol areas-panel" aria-label="The three research areas">
+      <a href="creatine.html"><span class="ap-k">Creatine</span><b>AGAT, GAMT and SLC6A8 deficiency</b><span>Human neuron models, gene delivery and carrier frequency.</span></a>
+      <a href="arg1.html"><span class="ap-k">Urea cycle disorders</span><b>Arginase 1 deficiency</b><span>Carrier frequency by genetic ancestry and newborn screening.</span></a>
+      <a href="pcos.html"><span class="ap-k">Reproductive health</span><b>PMOS</b><span>Genetically predicted RNA splicing across 49 tissues.</span></a>
     </figure>
     <div class="glance">
       <div><b><span data-count="1342824">1,342,824</span></b><span>people sequenced (All of Us + gnomAD v4)</span></div>
-      <div><b>3</b><span>creatine-pathway genes: GATM, GAMT, SLC6A8</span></div>
+      <div><b>3</b><span>research areas: creatine, urea cycle, PMOS</span></div>
       <div><b>2</b><span>human neural models: neurons and organoids</span></div>
       <div><b>6</b><span>conference talks, 2022 to 2026</span></div>
     </div>
   </div>
 
-  <div class="uses" aria-label="Platforms and data used">
-    <span class="uses-l">Platforms and data</span>
-    <ul><li><a href="#research">iPSC · NGN2 neurons</a></li><li><a href="#research">Cerebral organoids</a></li><li><a href="#automation">CellXpress.ai</a></li><li><a href="#automation">IN Carta</a></li><li><a href="#gene-delivery">AAV vectors</a></li><li><a href="#population">All of Us</a></li><li><a href="#population">gnomAD v4</a></li><li><a href="#population">ClinVar</a></li></ul>
-  </div>
-
-  <section id="projects" data-nav="Projects">
+  <section id="areas" data-nav="Research areas">
     <div class="sec-head rv">
-      <p class="label">Projects</p>
-      <h2>From a patient variant to a candidate therapy</h2>
-      <p>My research asks how a missing metabolite changes the developing human brain, and whether that can be corrected. Population genetics shows which variants matter, stem-cell neurons show what they do, and automation lets me test treatments at scale.</p>
-    </div>
-    <div class="chain five rv">
-      <a class="node" href="#research"><span class="step">01</span><h3>Patient-derived iPSCs</h3><p>Lines from patients, plus CRISPR-edited lines that remove the gene.</p></a>
-      <i class="flow" style="--d:0s" aria-hidden="true"></i>
-      <a class="node" href="#research"><span class="step">02</span><h3>Neurons and organoids</h3><p>NGN2 cortical neurons and cerebral organoids that follow early human development.</p></a>
-      <i class="flow" style="--d:0.5s" aria-hidden="true"></i>
-      <a class="node" href="#automation"><span class="step">03</span><h3>Automated culture and imaging</h3><p>CellXpress.ai handles the cells and IN Carta reads every image.</p></a>
-      <i class="flow" style="--d:1s" aria-hidden="true"></i>
-      <a class="node" href="#automation"><span class="step">04</span><h3>Drug screening</h3><p>Small molecules tested under identical, automated conditions.</p></a>
-      <i class="flow" style="--d:1.5s" aria-hidden="true"></i>
-      <a class="node" href="#automation"><span class="step">05</span><h3>AAV gene editing</h3><p>Gene-based strategies to correct the defect.</p></a>
-    </div>
-  </section>
-
-  <section id="research" data-nav="Models">
-    <div class="sec-head rv">
-      <p class="label">Research</p>
-      <h2>Human models of GAMT deficiency</h2>
-      <p>Neurologic injury in GAMT deficiency is irreversible once symptoms begin, and current treatment with creatine, L-ornithine and sodium benzoate cannot reverse established damage. These models test how creatine deficiency disrupts human neurodevelopment, and whether earlier intervention could prevent it.</p>
+      <p class="label">Research areas</p>
+      <h2>One approach, applied to three conditions</h2>
+      <p>Population genetics shows which variants matter and how common they are. Human cell models show what the variants do. Automation makes it possible to test treatments at scale.</p>
     </div>
     <div class="grid">
-      <div class="card rv">
-        <figure class="fig">
-          <img src="img/organoid.jpg" width="784" height="388" decoding="async" alt="Cerebral organoid at day 150, immunostained for DAPI, Olig2, GFAP and synaptophysin">
-          <figcaption>Cerebral organoid, day 150. DAPI (nuclei), Olig2 (oligodendrocyte lineage), GFAP (astrocytes), synaptophysin (synapses).</figcaption>
-        </figure>
-        <p class="label">Organoids</p>
-        <h3>Cerebral organoids</h3>
-        <p>Patient-derived and CRISPR-edited iPSCs are patterned into cerebral organoids that follow early human cortical development. GAMT-deficient organoids grow normally but show signs of delayed maturation: near-absent CTIP2, a marker of mature deep-layer cortical neurons, and less Olig2 and GFAP glial staining. These results are preliminary.</p>
-        <div class="meta"><span class="tag">iPSC-derived</span><span class="tag">Maturation</span><span class="tag">Glia</span></div>
-      </div>
-      <div class="card rv">
-        <figure class="fig">
-          <img src="img/neurons.jpg" width="620" height="360" decoding="async" alt="Day 21 iPSC-derived neurons imaged at 1000x and 2000x, stained for Hoechst, endogenous GFP and NeuN">
-          <figcaption>iPSC-derived neurons, day 21, 1000× and 2000×. Hoechst (nuclei), endogenous GFP, NeuN (mature neurons).</figcaption>
-        </figure>
-        <p class="label">Neurons</p>
-        <h3>Cortical neurons from a GAMT knockout line</h3>
-        <p>A CRISPR GAMT knockout iPSC line shows marked suppression of the creatine pathway and downstream metabolism, partially rescued by 72 hours of creatine supplementation. NGN2-induced cortical neurons from this line are delayed in maturation. This is the first isogenic human iPSC-to-neuron model of GAMT deficiency.</p>
-        <div class="meta"><span class="tag">CRISPR knockout</span><span class="tag">NGN2 neurons</span><span class="tag">High-content imaging</span></div>
-      </div>
-      <div class="card rv">
-        <svg class="st" viewBox="0 0 580 210" role="img" aria-label="Skeletal structures of guanidinoacetate and creatine"><use href="#s-gaa" x="0" y="0" width="280" height="190"/><use href="#s-cr" x="300" y="0" width="280" height="190"/><text class="st-cap" x="140" y="204">GAA</text><text class="st-cap" x="440" y="204">Creatine</text></svg>
-        <p class="label">Metabolism</p>
-        <h3>Creatine and guanidinoacetate</h3>
-        <p>GAMT transfers a methyl group from S-adenosylmethionine to GAA to form creatine. Loss of function depletes creatine and causes GAA to accumulate. The work compares how each metabolite affects iPSC proliferation and neuronal maturation, with and without a functional pathway.</p>
-        <div class="meta"><span class="tag">GAMT</span><span class="tag">Supplementation</span><span class="tag">Neurodevelopment</span></div>
-      </div>
+      <div class="card rv" style=""><span class="label">Main project</span><h3><a href="creatine.html">Creatine</a></h3><p>Cerebral creatine deficiency syndromes are caused by variants in GATM, GAMT and SLC6A8. The work spans patient-derived neurons, AAV gene delivery and carrier frequency in over a million genomes.</p><p><a href="agat.html">AGAT</a> · <a href="gamt.html">GAMT</a> · <a href="slc6a8.html">SLC6A8</a> · <a href="creatine-map.html">Cerebral creatine map</a></p></div>
+      <div class="card rv" style=""><span class="label">Urea cycle disorders</span><h3><a href="arg1.html">Arginase 1</a></h3><p>Carrier frequency of ARG1 variants is up to sixfold higher in some ancestry groups. Weighting by the ancestry of US births brings the genomic estimate in line with newborn screening.</p><p><a href="arg1.html">Read more</a></p></div>
+      <div class="card rv" style="border-style:dashed"><span class="label">Reproductive health</span><h3><a href="pcos.html">PMOS</a></h3><p>A search of 49 human tissues for inherited differences in RNA splicing linked to PMOS, with a strong signal in DENND1A.</p><p><a href="pcos.html">Read more</a></p></div>
     </div>
-    <div class="rv" style="margin-top:32px">
-    <div class="demo" id="demo">
-      <div class="demo-head">
-        <h2>Creatine biosynthesis: GATM and GAMT</h2>
-        <span class="label">Interactive schematic</span>
-      </div>
-      <div class="controls">
-        <fieldset class="seg">
-          <legend class="label">Cells</legend>
-          <label><input type="radio" name="geno" value="wt" checked><span>Typical</span></label>
-          <label><input type="radio" name="geno" value="ko"><span>No GAMT</span></label>
-        </fieldset>
-        <fieldset class="seg">
-          <legend class="label">Add</legend>
-          <label><input type="radio" name="supp" value="none" checked><span>Nothing</span></label>
-          <label><input type="radio" name="supp" value="cr"><span>Creatine</span></label>
-          <label><input type="radio" name="supp" value="gaa"><span>GAA</span></label>
-        </fieldset>
-      </div>
-      <div class="pathway ph">
-        <svg id="pathway" viewBox="0 0 760 198" role="img" aria-label="Pathway from arginine and glycine to guanidinoacetate to creatine. Arrow width shows relative flux. Creatine represses GATM.">
-          <g class="node"><rect x="8" y="70" width="170" height="58" rx="12"/><text x="93" y="96">Arginine + Glycine</text><text class="sub" x="93" y="114">substrates</text></g>
-          <g class="node"><rect x="296" y="70" width="168" height="58" rx="12"/><text x="380" y="96">GAA</text><text class="sub" x="380" y="114">guanidinoacetate</text></g>
-          <g class="node"><rect x="582" y="70" width="170" height="58" rx="12"/><text x="667" y="96">Creatine</text><text class="sub" x="667" y="114">N-methyl-GAA</text></g>
-          <path class="fb" id="fb" d="M667 70 V30 H238 V80"/>
-          <path class="fbt" id="fbt" d="M226 80 H250"/>
-          <text class="fbl" x="452" y="22">creatine represses GATM</text>
-          <g id="g1"><line class="aline" id="a1l" y1="99" y2="99"/><path class="ahead" id="a1h"/><text class="enz" x="238" y="136">AGAT · GATM</text></g>
-          <g id="g2"><line class="aline" id="a2l" y1="99" y2="99"/><path class="ahead" id="a2h"/><path class="cross" d="M510 85 l28 28 M538 85 l-28 28"/><text class="enz" x="524" y="136">GAMT</text></g>
-          <g id="supG" hidden><line class="sup" x1="380" y1="170" x2="380" y2="152"/><path class="suph" d="M380 138 L371 154 H389 Z"/><text class="supl" x="380" y="190">+ GAA</text></g>
-          <g id="supC" hidden><line class="sup" x1="667" y1="170" x2="667" y2="152"/><path class="suph" d="M667 138 L658 154 H676 Z"/><text class="supl" x="667" y="190">+ creatine</text></g>
-        </svg>
-      </div>
-      <div class="pathway pv">
-        <svg id="pathwayV" viewBox="0 0 320 400" role="img" aria-label="Pathway from arginine and glycine down to guanidinoacetate and then creatine. Arrow width shows relative flux. Creatine represses GATM.">
-          <g class="node"><rect x="60" y="6" width="200" height="56" rx="12"/><text x="160" y="31">Arginine + Glycine</text><text class="sub" x="160" y="49">substrates</text></g>
-          <g class="node"><rect x="60" y="152" width="200" height="56" rx="12"/><text x="160" y="177">GAA</text><text class="sub" x="160" y="195">guanidinoacetate</text></g>
-          <g class="node"><rect x="60" y="298" width="200" height="56" rx="12"/><text x="160" y="323">Creatine</text><text class="sub" x="160" y="341">N-methyl-GAA</text></g>
-          <path class="fb" id="fbv" d="M262 326 H304 V108 H196"/>
-          <path class="fbt" id="fbtv" d="M196 98 V118"/>
-          <text class="fbl" x="300" y="84" style="text-anchor:end">creatine represses GATM</text>
-          <g id="g1v"><line class="aline" id="a1lv" x1="160" x2="160"/><path class="ahead" id="a1hv"/><text class="enz" x="182" y="112" style="text-anchor:start">AGAT · GATM</text></g>
-          <g id="g2v"><line class="aline" id="a2lv" x1="160" x2="160"/><path class="ahead" id="a2hv"/><path class="cross" d="M146 244 l28 28 M174 244 l-28 28"/><text class="enz" x="182" y="258" style="text-anchor:start">GAMT</text></g>
-          <g id="supGv" hidden><line class="sup" x1="14" y1="180" x2="40" y2="180"/><path class="suph" d="M56 180 L40 171 V189 Z"/><text class="supl" x="30" y="166">+ GAA</text></g>
-          <g id="supCv" hidden><line class="sup" x1="14" y1="326" x2="40" y2="326"/><path class="suph" d="M56 326 L40 317 V335 Z"/><text class="supl" x="32" y="312">+ creatine</text></g>
-        </svg>
-      </div>
-      <div class="struct">
-        <figure>
-          <svg viewBox="0 0 280 190" role="img" aria-label="Skeletal structure of guanidinoacetate, HOOC-CH2-NH-C(=NH)NH2"><use href="#s-gaa" width="280" height="190"/></svg>
-          <figcaption><b>Guanidinoacetate (GAA)</b><br>C₃H₇N₃O₂</figcaption>
-        </figure>
-        <div class="conv"><span>GAMT adds</span><i>CH₃</i><span>from S-adenosylmethionine</span></div>
-        <figure>
-          <svg viewBox="0 0 280 190" role="img" aria-label="Skeletal structure of creatine, with the added N-methyl group highlighted"><use href="#s-cr" width="280" height="190"/></svg>
-          <figcaption><b>Creatine</b><br>C₄H₉N₃O₂</figcaption>
-        </figure>
-      </div>
-      <div class="meters">
-        <div class="meter">
-          <div class="meter-top"><span>Creatine pool</span><output id="crOut" for="crFill">high</output></div>
-          <div class="track"><div class="fill" id="crFill"></div></div>
-        </div>
-        <div class="meter">
-          <div class="meter-top"><span>GAA, neurotoxic when elevated</span><output id="gaaOut" for="gaaFill">low</output></div>
-          <div class="track"><div class="fill gaa" id="gaaFill"></div></div>
-        </div>
-      </div>
-      <div class="readout" aria-live="polite">
-        <p id="story"></p>
-        <p class="fine">Schematic of pathway logic, not experimental data. Arrow width scales with relative flux and bar length with relative level.</p>
-      </div>
-    </div>
+    <div style="height:24px"></div>
+    <div class="stats rv">
+      <a class="stat" href="agat.html"><span class="label">AGAT · GATM</span><span class="num">1 in 5,600 to 20,600</span><p>Carrier frequency.</p></a>
+      <a class="stat" href="gamt.html"><span class="label">GAMT</span><span class="num">1 in 430 to 720</span><p>Carrier frequency.</p></a>
+      <a class="stat" href="slc6a8.html"><span class="label">SLC6A8 · CTD</span><span class="num">1 in 7,700 to 13,800</span><p>Female carrier frequency.</p></a>
+      <a class="stat" href="arg1.html"><span class="label">ARG1 · arginase 1</span><span class="num">1 in 1,229 to 639</span><p>Carrier frequency.</p></a>
     </div>
   </section>
 
@@ -296,44 +168,6 @@
       <div class="card rv"><span class="label">Gene therapy</span><h3>AAV gene editing</h3><p>AAV vectors are used to test gene-based strategies, including for SLC6A8 deficiency, which does not respond to creatine supplementation.</p></div>
     </div>
   </section>
-
-  <section id="gene-delivery" data-nav="Gene delivery">
-    <div class="sec-head rv">
-      <p class="label">Gene delivery</p>
-      <h2>How an AAV vector can restore GAMT in a neuron</h2>
-      <p>Adeno-associated virus (AAV) vectors are a leading platform for gene delivery [1], and AAV9 crosses the blood-brain barrier to transduce neurons in neonatal mice [7]. The schematic follows one capsid from the neuronal surface to a working GAMT enzyme, showing a neuron-targeted approach. Liver-directed AAV restored brain creatine and resolved behavioral deficits in Gamt-deficient mice [8], and a CNS-directed AAV9 vector improved brain biochemistry in mice, although its neurological benefit has not yet been tested [12].</p>
-    </div>
-    <figure class="aav rv" id="aav">
-      <div class="aav-bar"><div class="aav-chips" id="aavChips" role="group" aria-label="Delivery steps"></div><button class="btn" id="aavPlay" type="button">Pause</button></div>
-      <div class="aav-svg" id="aavSvg"></div>
-      <div class="aav-meters" aria-hidden="true"><div><span>GAMT enzyme</span><i><b id="aavM0" style="background:#7a5af8"></b></i></div><div><span>Creatine</span><i><b id="aavM1" style="background:var(--accent)"></b></i></div><div><span>GAA (toxic)</span><i><b id="aavM2" style="background:var(--warn)"></b></i></div></div>
-      <p class="aav-story" id="aavStory" aria-live="polite"></p>
-      <figcaption>Schematic of the generic AAV life cycle, not to scale and not experimental data. The vector cassette is illustrative, and bracketed numbers refer to the references below.</figcaption>
-    </figure>
-  </section>
-
-  <section id="population" data-nav="Population genetics">
-    <div class="sec-head rv">
-      <p class="label">Population genetics</p>
-      <h2>How common are the cerebral creatine deficiency syndromes?</h2>
-      <p>Earlier estimates relied on known pathogenic variants in mostly European cohorts. In our preprint, we analyzed <span data-count="535662">535,662</span> All of Us genomes and 807,162 gnomAD v4 exomes and genomes for variants in <span class="gene">GATM</span> (AGAT), <span class="gene">GAMT</span> and <span class="gene">SLC6A8</span>, and sorted each variant into three groups, from the most certain to the least. Each group is added to the one before it. We counted how many people carry one nonfunctional copy of these genes.</p>
-    </div>
-    <div class="rv" style="display:grid;gap:18px;margin-bottom:24px"><div class="notice rv" role="note"><span aria-hidden="true">●</span><span><b>Preprint.</b> These results are from <a href="https://www.medrxiv.org/content/10.64898/2026.12.29.26371717v1" target="_blank" rel="noopener">our medRxiv preprint</a>. It has not been peer reviewed, and the numbers may change.</span></div></div>
-    <div class="grid" style="margin-bottom:24px">
-      <div class="card rv"><h3>Established pathogenic</h3><p>Listed as pathogenic or likely pathogenic in ClinVar, or reported in patients with the disease.</p></div>
-      <div class="card rv"><h3>Predicted loss-of-function</h3><p>Variants that should stop the gene working (premature stop, frameshift, splice-site or start-loss) but are not in the first group.</p></div>
-      <div class="card rv"><h3>Predicted damaging</h3><p>Missense or splice changes that computer tools (REVEL, SpliceAI) predict to be damaging, and that are not classified as pathogenic in ClinVar.</p></div>
-    </div>
-    <figure class="pfig rv"><div class="pf-img"><a href="img/preprint-fig1a-design.png" target="_blank" rel="noopener" aria-label="Open the full-size figure"><img src="img/preprint-fig1a-design.png" width="1506" height="650" decoding="async" alt="Study design: All of Us and gnomAD v4 cohorts feed a variant set that is split into three nested tiers, from established pathogenic to predicted damaging, and used to estimate carrier frequency and predicted birth prevalence, with checks against newborn screening, ancestry, genotypes, health records, serum creatinine and hemizygous males."></a></div><figcaption>Study design. Variants in <em>GATM</em>, <em>GAMT</em> and <em>SLC6A8</em> from 535,662 All of Us genomes and 807,162 gnomAD v4 exomes and genomes were sorted into three nested tiers. Figure 1A of <a href="https://www.medrxiv.org/content/10.64898/2026.12.29.26371717v1" target="_blank" rel="noopener">Bogoniewski, Longo and Lipshutz, medRxiv 2026</a>.</figcaption></figure>
-    <div class="stats rv">
-      <a class="stat" href="agat.html"><span class="label">AGAT · GATM</span><span class="num">1 in 5,600 to 20,600</span><p>Carrier frequency, predicting 1 in 127 million to 1 in 1.7 billion births. Carriers have 9.6% lower serum creatinine.</p></a>
-      <a class="stat" href="gamt.html"><span class="label">GAMT</span><span class="num">1 in 430 to 720</span><p>Carrier frequency, predicting 1 in 740,000 to 1 in 2.1 million births, consistent with newborn screening. Known variants undercount carriers outside Europe.</p></a>
-      <a class="stat" href="slc6a8.html"><span class="label">SLC6A8 · CTD</span><span class="num">1 in 7,700 to 13,800</span><p>Female carrier frequency in the combined cohorts, predicting 1 in 15,400 to 27,700 male births, about 18 times GAMT deficiency.</p></a>
-      <a class="stat" href="arg1.html"><span class="label">ARG1 · arginase 1</span><span class="num">1 in 1,229 to 639</span><p>Carrier frequency, 5.8 times higher in admixed American than in European participants. Weighted to US births, it predicts 3.1 cases per year against 3.2 found by newborn screening.</p></a>
-    </div>
-    <div class="grid" style="margin-top:24px"><a class="card rv" href="creatine-map.html" style="text-decoration:none;border-style:dashed"><span class="label">Unpublished · Brain</span><h3>Cerebral creatine map</h3><p>Which cells of the human brain make, import and use creatine.</p></a><a class="card rv" href="pcos.html" style="text-decoration:none;border-style:dashed;"><span class="label">Side project · Women’s health</span><h3>PMOS</h3><p>A search of 49 human tissues for inherited differences in RNA splicing linked to PMOS: 233 candidate regions, with a strong signal in DENND1A.</p></a></div>
-  </section>
-
   <section id="talks" data-nav="Talks">
     <div class="sec-head rv">
       <p class="label">Talks</p>
@@ -351,7 +185,7 @@
         </div>
         <div class="video-note">
           <p>From the session “Models of Cerebral Creatine Deficiencies”. The player loads from YouTube when you press play.</p>
-          <p><a href="https://www.youtube.com/watch?v=20261231dC_BfeVOu00&amp;t=2036s" target="_blank" rel="noopener">Open on YouTube at 33:56</a></p>
+          <p><a href="https://www.youtube.com/watch?v=20261231fC_BfeVOu00&amp;t=2036s" target="_blank" rel="noopener">Open on YouTube at 33:56</a></p>
         </div>
       </div>
       <ul class="talks" aria-label="Presentations">
@@ -364,7 +198,6 @@
       </ul>
     </div>
   </section>
-
   <section id="publications" data-nav="Papers">
     <div class="sec-head rv">
       <p class="label">Publications</p>
@@ -385,28 +218,6 @@
       <div class="meta"><span class="tag">Opens in a new tab</span></div>
     </a>
   </section>
-
-  <section id="references" data-nav="References">
-    <div class="sec-head rv">
-      <p class="label">References</p>
-      <h2>Sources for the gene delivery schematic</h2>
-    </div>
-    <ol class="refs rv">
-      <li id="ref1">Wang D, Tai PWL, Gao G. Adeno-associated virus vector as a platform for gene therapy delivery. <i>Nat Rev Drug Discov</i> 2019;18:358-378. <a href="https://doi.org/10.1038/s41573-019-0012-9" target="_blank" rel="noopener">doi:10.1038/s41573-019-0012-9</a></li>
-      <li id="ref2">Pillay S, Meyer NL, Puschnik AS, et al. An essential receptor for adeno-associated virus infection. <i>Nature</i> 2016;530:108-112. <a href="https://doi.org/10.1038/nature16465" target="_blank" rel="noopener">doi:10.1038/nature16465</a></li>
-      <li id="ref3">Douar AM, Poulard K, Stockholm D, Danos O. Intracellular trafficking of adeno-associated virus vectors: routing to the late endosomal compartment and proteasome degradation. <i>J Virol</i> 2001;75:1824-1833. <a href="https://doi.org/10.1128/JVI.75.4.1824-1833.2001" target="_blank" rel="noopener">doi:10.1128/JVI.75.4.1824-1833.2001</a></li>
-      <li id="ref4">Zhong L, Li B, Jayandharan G, et al. Tyrosine-phosphorylation of AAV2 vectors and its consequences on viral intracellular trafficking and transgene expression. <i>Virology</i> 2008;381:194-202. <a href="https://doi.org/10.1016/j.virol.2008.08.027" target="_blank" rel="noopener">doi:10.1016/j.virol.2008.08.027</a></li>
-      <li id="ref5">Girod A, Wobus CE, Zadori Z, et al. The VP1 capsid protein of adeno-associated virus type 2 is carrying a phospholipase A2 domain required for virus infectivity. <i>J Gen Virol</i> 2002;83:973-978. <a href="https://doi.org/10.1099/0022-1317-83-5-973" target="_blank" rel="noopener">doi:10.1099/0022-1317-83-5-973</a></li>
-      <li id="ref6">Ferrari FK, Samulski T, Shenk T, Samulski RJ. Second-strand synthesis is a rate-limiting step for efficient transduction by recombinant adeno-associated virus vectors. <i>J Virol</i> 1996;70:3227-3234. <a href="https://doi.org/10.1128/JVI.70.5.3227-3234.1996" target="_blank" rel="noopener">doi:10.1128/JVI.70.5.3227-3234.1996</a></li>
-      <li id="ref7">Foust KD, Nurre E, Montgomery CL, et al. Intravascular AAV9 preferentially targets neonatal neurons and adult astrocytes. <i>Nat Biotechnol</i> 2009;27:59-65. <a href="https://doi.org/10.1038/nbt.1515" target="_blank" rel="noopener">doi:10.1038/nbt.1515</a></li>
-      <li id="ref8">Khoja S, Lambert J, Nitzahn M, et al. Gene therapy for guanidinoacetate methyltransferase deficiency restores cerebral and myocardial creatine while resolving behavioral abnormalities. <i>Mol Ther Methods Clin Dev</i> 2022;25:278-296. <a href="https://doi.org/10.1016/j.omtm.2022.03.015" target="_blank" rel="noopener">doi:10.1016/j.omtm.2022.03.015</a></li>
-      <li id="ref9">Nonnenmacher M, Weber T. Adeno-associated virus 2 infection requires endocytosis through the CLIC/GEEC pathway. <i>Cell Host Microbe</i> 2011;10:563-576. <a href="https://doi.org/10.1016/j.chom.2011.10.014" target="_blank" rel="noopener">doi:10.1016/j.chom.2011.10.014</a></li>
-      <li id="ref10">Xiao PJ, Samulski RJ. Cytoplasmic trafficking, endosomal escape, and perinuclear accumulation of adeno-associated virus type 2 particles are facilitated by microtubule network. <i>J Virol</i> 2012;86:10462-10473. <a href="https://doi.org/10.1128/JVI.00935-12" target="_blank" rel="noopener">doi:10.1128/JVI.00935-12</a></li>
-      <li id="ref11">Kronenberg S, Böttcher B, von der Lieth CW, Bleker S, Kleinschmidt JA. A conformational change in the adeno-associated virus type 2 capsid leads to the exposure of hidden VP1 N termini. <i>J Virol</i> 2005;79:5296-5303. <a href="https://doi.org/10.1128/JVI.79.9.5296-5303.2005" target="_blank" rel="noopener">doi:10.1128/JVI.79.9.5296-5303.2005</a></li>
-      <li id="ref12">Binsfeld R, et al. A CNS-directed, AAV9 gene therapy restores expression and biochemical function of guanidinoacetate methyltransferase in models of GAMT deficiency. <i>Int J Mol Sci</i> 2026;27(2):1035. <a href="https://doi.org/10.3390/ijms27021035" target="_blank" rel="noopener">doi:10.3390/ijms27021035</a></li>
-    </ol>
-  </section>
-
   <section id="contact" data-nav="Contact" style="padding-top:0">
     <div class="contact rv">
       <p class="label" style="color:inherit;opacity:.8">Get in touch</p>
@@ -416,17 +227,15 @@
       <button class="btn" id="copy" type="button">Copy address</button>
     </div>
     <footer>
-      <span>© 2026 Aleksander Bogoniewski · <a href="index.html">Home</a> · <a href="agat.html">AGAT</a> · <a href="gamt.html">GAMT</a> · <a href="slc6a8.html">SLC6A8</a> · <a href="creatine-map.html">Creatine map</a> · <a href="arg1.html">Arginase 1</a> · <a href="pcos.html">PMOS</a></span>
+      <span>© 2026 Aleksander Bogoniewski · <a href="index.html">Home</a> · <a href="creatine.html">Creatine</a> · <a href="agat.html">AGAT</a> · <a href="gamt.html">GAMT</a> · <a href="slc6a8.html">SLC6A8</a> · <a href="creatine-map.html">Creatine map</a> · <a href="arg1.html">Arginase 1</a> · <a href="pcos.html">PMOS</a></span>
       <span>For education only. This site is not medical advice.</span>
     </footer>
   </section>
 </main>
 
-<script src="site.js?v=20261231d" defer></script>
-<script src="neuro.js?v=20261231d" defer></script>
-<script src="subnav.js?v=20261231d" defer></script>
-<script src="popgen.js?v=20261231d" defer></script>
-<script src="aav.js?v=20261231d" defer></script>
+<script src="site.js?v=20261231f" defer></script>
+<script src="neuro.js?v=20261231f" defer></script>
+<script src="subnav.js?v=20261231f" defer></script>
 <script>
 (function () {
   var root = document.documentElement;
@@ -445,73 +254,7 @@
     try { navigator.clipboard.writeText(addr.textContent).then(done, fallback); } catch (e) { fallback(); }
   });
 
-  /* ---------- creatine pathway schematic ---------- */
-  var CR = { "wt-none": 80, "wt-cr": 95, "wt-gaa": 92, "ko-none": 8, "ko-cr": 53, "ko-gaa": 8 };
-  var GAA = { "wt-none": 15, "wt-cr": 6, "wt-gaa": 30, "ko-none": 90, "ko-cr": 40, "ko-gaa": 100 };
-  var stories = {
-    "wt-none": "GATM (AGAT) makes GAA and GAMT methylates it to creatine. Creatine feeds back to restrain GATM, so flux stays moderate and GAA stays low.",
-    "wt-cr": "Extra creatine strengthens feedback on GATM, so less GAA is made and GAA falls further.",
-    "wt-gaa": "Exogenous GAA is methylated by GAMT, so flux through step 2 rises and GAA increases only modestly.",
-    "ko-none": "Without GAMT, GAA cannot be methylated. GAA accumulates, creatine is very low, and weak feedback leaves GATM running at high flux.",
-    "ko-cr": "Supplemental creatine restores the pool and strengthens feedback on GATM, so GAA synthesis falls and GAA drops substantially. The GAMT block remains.",
-    "ko-gaa": "Added GAA has no route to creatine. GAA reaches its highest level and creatine stays low."
-  };
-  var rd = function (name) { return document.querySelector('input[name="' + name + '"]:checked').value; };
-  var word = function (v) { return v < 25 ? "low" : v < 60 ? "moderate" : "high"; };
   var $ = function (id) { return document.getElementById(id); };
-  var width = function (flux) { return 1.5 + flux / 100 * 11; };
-
-  function arrow(n, x1, tip, w) {
-    var hl = 8 + w * 0.9, hh = 4 + w * 0.8;
-    var l = $("a" + n + "l");
-    l.setAttribute("x1", x1); l.setAttribute("x2", f(tip - hl + 1)); l.setAttribute("stroke-width", f(w));
-    $("a" + n + "h").setAttribute("d", "M" + tip + " 99 L" + f(tip - hl) + " " + f(99 - hh) + " V" + f(99 + hh) + " Z");
-  }
-  function arrowV(n, y1, tip, w) {
-    var hl = 8 + w * 0.9, hh = 4 + w * 0.8, l = $("a" + n + "lv");
-    l.setAttribute("y1", y1); l.setAttribute("y2", f(tip - hl + 1)); l.setAttribute("stroke-width", f(w));
-    $("a" + n + "hv").setAttribute("d", "M160 " + tip + " L" + f(160 - hh) + " " + f(tip - hl) + " H" + f(160 + hh) + " Z");
-  }
-  var cur = null, seq = 0;
-  function render(s) {
-    arrow(1, 186, 290, width(s.s1));
-    arrow(2, 472, 576, width(s.s2));
-    $("g2").classList.toggle("blocked", s.s2 < 1);
-    arrowV(1, 70, 146, width(s.s1)); arrowV(2, 216, 292, width(s.s2));
-    $("g2v").classList.toggle("blocked", s.s2 < 1);
-    var fv = $("fbv"); fv.setAttribute("stroke-width", f(0.8 + s.cr / 100 * 2.6)); fv.style.opacity = f(0.25 + 0.75 * s.cr / 100); $("fbtv").style.opacity = fv.style.opacity;
-    var fb = $("fb");
-    fb.setAttribute("stroke-width", f(0.8 + s.cr / 100 * 2.6));
-    fb.style.opacity = f(0.25 + 0.75 * s.cr / 100);
-    $("fbt").style.opacity = fb.style.opacity;
-    $("crFill").style.width = s.cr + "%";
-    $("gaaFill").style.width = s.gaa + "%";
-    $("crOut").textContent = word(s.cr);
-    $("gaaOut").textContent = word(s.gaa);
-  }
-  function target() {
-    var g = rd("geno"), s = rd("supp"), k = g + "-" + s, cr = CR[k];
-    var s1 = 82 - 0.62 * cr;
-    return { cr: cr, gaa: GAA[k], s1: s1, s2: g === "ko" ? 0 : s1 + (s === "gaa" ? 40 : 0), k: k, s: s };
-  }
-  function update(first) {
-    var t = target();
-    $("story").textContent = stories[t.k];
-    if (t.s === "gaa") { $("supG").removeAttribute("hidden"); $("supGv").removeAttribute("hidden"); } else { $("supG").setAttribute("hidden", ""); $("supGv").setAttribute("hidden", ""); }
-    if (t.s === "cr") { $("supC").removeAttribute("hidden"); $("supCv").removeAttribute("hidden"); } else { $("supC").setAttribute("hidden", ""); $("supCv").setAttribute("hidden", ""); }
-    if (first || reduce || !cur) { cur = t; render(cur); return; }
-    var from = { cr: cur.cr, gaa: cur.gaa, s1: cur.s1, s2: cur.s2 }, t0 = performance.now(), my = ++seq;
-    (function step(now) {
-      if (my !== seq) return;
-      var k = Math.min(1, (now - t0) / 500), e = 1 - Math.pow(1 - k, 3);
-      ["cr", "gaa", "s1", "s2"].forEach(function (key) { cur[key] = from[key] + (t[key] - from[key]) * e; });
-      render(cur);
-      if (k < 1) requestAnimationFrame(step);
-    })(t0);
-  }
-  document.querySelectorAll("#demo input").forEach(function (i) { i.addEventListener("change", function () { update(false); }); });
-  update(true);
-
   /* talk video: loads YouTube only when the viewer presses play (33:56 to 1:01:47) */
   $("playVideo").addEventListener("click", function () {
     var box = $("video"), frame = document.createElement("iframe");
@@ -525,8 +268,6 @@
   });
 })();
 </script>
-
-<script src="heroflow.js?v=20261231d" defer></script>
 <script data-goatcounter="https://abogonie.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
