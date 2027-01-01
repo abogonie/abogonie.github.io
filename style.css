@@ -1151,3 +1151,10 @@ main > section#families { padding-block: clamp(28px, 4vw, 52px); }
 @media (max-width: 600px) { .proj { grid-template-columns: minmax(0, 1fr); } }
 .hero-cr .hero-main { align-self: center; }
 #disorders .label { text-transform: none; letter-spacing: .04em; }
+
+/* v15: on phones the header and section links slide away while scrolling down and return when scrolling up */
+@media (max-width: 760px) {
+  .nav, .subnav { transition: transform .28s ease, visibility .28s; }
+  .nav-away .nav, .nav-away .subnav { transform: translateY(calc(-100% - var(--nav-h) - env(safe-area-inset-top, 0px) - 4px)); visibility: hidden; }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: reduce) { .nav, .subnav { transition: none; } }

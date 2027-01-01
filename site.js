@@ -31,4 +31,16 @@
   document.addEventListener("click", function () { closeAll(); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") { closeAll(); } });
 
+
+  /* phones: hide the header while scrolling down, show it again when scrolling up */
+  var phone = window.matchMedia("(max-width: 760px)"), lastY = Math.max(0, window.scrollY), acc = 0;
+  window.addEventListener("scroll", function () {
+    var max = root.scrollHeight - window.innerHeight, y = Math.min(Math.max(0, window.scrollY), max), d = y - lastY; lastY = y;
+    if (!phone.matches || y < 80) { root.classList.remove("nav-away"); acc = 0; return; }
+    if (!d) return;
+    acc = (d > 0) === (acc > 0) ? acc + d : d;
+    if (acc > 12) { closeAll(); root.classList.add("nav-away"); }
+    else if (acc < -40) root.classList.remove("nav-away");
+  }, { passive: true });
+  phone.addEventListener("change", function () { root.classList.remove("nav-away"); });
 })();
