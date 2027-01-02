@@ -81,7 +81,7 @@
     svg.addEventListener("click", callVac);
     var note = el("p", "callnote");
     function reset() {
-      ps.forEach(function (p, k) { p.s = k * P / N; p.pile = -1; });
+      ps.forEach(function (p, k) { p.s = k * (mode ? S_ARG1 : P) / N; p.pile = -1; p.wait = false; });   /* in deficiency nothing starts past ARG1 */
       urea.forEach(function (u) { u.a = 0; });
       piled = 0; phase = 0; pt = 0; mon.classList.remove("on"); mon.classList.toggle("here", !!(reduce && mode)); ps.forEach(function (p) { p.suck = 0; });
     }
@@ -89,7 +89,7 @@
     function draw() {
       ps.forEach(function (p, k) {
         var xy = p.pile >= 0 || p.suck ? [p.px, p.py] : at(p.s); dots[k].setAttribute("r", p.suck ? Math.max(1.5, 6.5 * (1 - p.suck * .75)) : 6.5);
-        dots[k].setAttribute("cx", xy[0]); dots[k].setAttribute("cy", xy[1]);
+        dots[k].setAttribute("opacity", p.wait ? 0 : 1); dots[k].setAttribute("cx", xy[0]); dots[k].setAttribute("cy", xy[1]);
         dots[k].setAttribute("fill", p.pile >= 0 || p.suck ? "var(--warn)" : "var(--accent)");
       });
       urea.forEach(function (u, k) { ud[k].setAttribute("cx", u.x); ud[k].setAttribute("cy", u.y); ud[k].setAttribute("opacity", u.a > 0 ? Math.min(1, u.a) : 0); });
@@ -109,10 +109,11 @@
         } else if (phase === 3 && pt > 50) { phase = 0; mon.classList.remove("here"); }
       }
       ps.forEach(function (p, k) {
-        if (p.suck) { p.suck += .035; if (p.suck >= 1) { p.suck = 0; p.s = 0; return; } var z = p.suck * p.suck; p.px = p.fx + (NZ[0] - p.fx) * z; p.py = p.fy + (NZ[1] - p.fy) * z; return; }
+        if (p.suck) { p.suck += .035; if (p.suck >= 1) { p.suck = 0; p.s = 0; p.wait = true; return; } var z = p.suck * p.suck; p.px = p.fx + (NZ[0] - p.fx) * z; p.py = p.fy + (NZ[1] - p.fy) * z; return; }
+        if (p.wait) { if (ps.every(function (q) { return q === p || q.wait || q.suck || q.pile >= 0 || q.s >= S_ARG1 / N; })) p.wait = false; else return; }   /* re-enter one at a time, evenly spaced */
         if (p.pile >= 0) { p.px += (slots[p.pile][0] - p.px) * 0.08; p.py += (slots[p.pile][1] - p.py) * 0.08; return; }
         var before = p.s; p.s = (p.s + 1.5) % P;
-        if (mode === 1 && before < S_ARG1 && p.s >= S_ARG1 && Math.random() < 0.97) { p.s = S_ARG1; var xy = at(S_ARG1); var used = {}, f = 0; ps.forEach(function (q) { if (q.pile >= 0) used[q.pile] = 1; }); while (used[f]) f++; p.pile = f; p.px = xy[0]; p.py = xy[1]; piled++; return; }
+        if (mode === 1 && before < S_ARG1 && p.s >= S_ARG1) { p.s = S_ARG1; var xy = at(S_ARG1); var used = {}, f = 0; ps.forEach(function (q) { if (q.pile >= 0) used[q.pile] = 1; }); while (used[f]) f++; p.pile = f; p.px = xy[0]; p.py = xy[1]; piled++; return; }
         if (mode === 0 && before < S_ARG1 + len[3] / 2 && p.s >= S_ARG1 + len[3] / 2) {
           var u = urea.filter(function (q) { return q.a <= 0; })[0]; if (u) { u.x = X0 - 28; u.y = (Y0 + Y1) / 2; u.a = 1.4; }
         }
