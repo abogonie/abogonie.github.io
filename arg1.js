@@ -100,7 +100,7 @@
     function step() {
       frame++; pt++;
       if (mode === 1) {
-        if (phase === 0 && piled >= 9) callVac();
+        if (phase === 0 && piled === N) callVac();   /* wait until every molecule has piled up */
         else if (phase === 1 && pt > 45) { phase = 2; pt = 0; mon.classList.add("on"); }
         else if (phase === 2 && pt % 11 === 0) {
           var near = null; ps.forEach(function (p) { if (p.pile >= 0 && (!near || p.px > near.px || (p.px === near.px && p.py < near.py))) near = p; });
