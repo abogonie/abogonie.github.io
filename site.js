@@ -43,4 +43,19 @@
     else if (acc < -40) root.classList.remove("nav-away");
   }, { passive: true });
   phone.addEventListener("change", function () { root.classList.remove("nav-away"); });
+
+  /* Browsers keep each page for 10 minutes, so after an update a visitor could see an old header on one page
+     and the new one on the rest. Re-check the saved copy of every linked page once this one has loaded. */
+  window.addEventListener("load", function () {
+    if (!window.fetch || location.protocol === "file:") return;
+    setTimeout(function () {
+      var seen = {};
+      document.querySelectorAll(".brand, .links a[href]").forEach(function (a) {
+        var u = a.href.split("#")[0];
+        if (seen[u] || a.origin !== location.origin) return;
+        seen[u] = 1; fetch(u, { cache: "no-cache" }).catch(function () {});
+      });
+      if (/index\.html$|\/$/.test(location.pathname)) fetch("/", { cache: "no-cache" }).catch(function () {});
+    }, 600);
+  });
 })();
