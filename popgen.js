@@ -22,11 +22,11 @@
   /* GAMT carrier frequency by genetic ancestry (1 in N), All of Us, Table 3 */
   var ANC = {
     "Established": { note: "Established pathogenic variants only: carrier frequency is highest in European-ancestry participants and lower in every other group.",
-      rows: [["All participants", 722, "672–776", 742, 1], ["European", 555, "509–605", 513], ["African", 937, "771–1,138", 101], ["Admixed American", 1083, "881–1,331", 90], ["Other groups combined", 1549, "1,129–2,126", 38]] },
+      rows: [["All participants", 722, "672–776", 742, 1], ["European", 555, "509–605", 513], ["African", 937, "771–1,138", 101], ["Admixed American (Latino)", 1083, "881–1,331", 90], ["Other groups combined", 1549, "1,129–2,126", 38]] },
     "+ Predicted LoF": { note: "Adding predicted loss-of-function variants raises the count of qualifying alleles by 7% in European and by 9% to 24% in the other groups.",
-      rows: [["All participants", 663, "619–710", 808, 1], ["European", 521, "479–566", 547], ["African", 816, "680–978", 116], ["Admixed American", 994, "816–1,212", 98], ["Other groups combined", 1253, "942–1,665", 47]] },
+      rows: [["All participants", 663, "619–710", 808, 1], ["European", 521, "479–566", 547], ["African", 816, "680–978", 116], ["Admixed American (Latino)", 994, "816–1,212", 98], ["Other groups combined", 1253, "942–1,665", 47]] },
     "+ Predicted damaging": { note: "Adding predicted damaging variants raises alleles by 51% in European participants and by 82% to 171% in the others, narrowing the gap between groups.",
-      rows: [["All participants", 430, "407–455", 1245, 1], ["European", 369, "344–395", 773], ["African", 462, "403–529", 205], ["Admixed American", 594, "510–692", 164], ["Other groups combined", 572, "472–693", 103]] }
+      rows: [["All participants", 430, "407–455", 1245, 1], ["European", 369, "344–395", 773], ["African", 462, "403–529", 205], ["Admixed American (Latino)", 594, "510–692", 164], ["Other groups combined", 572, "472–693", 103]] }
   };
   /* Carrier frequency (1 in N) by cohort; value plotted as carriers per 100,000 */
   var AGAT = {

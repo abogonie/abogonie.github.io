@@ -1182,3 +1182,18 @@ main > section#families { padding-block: clamp(28px, 4vw, 52px); }
 main .prose p, main .prose p.m, main p.m, main .card p:not(.label), main .card li, main .about li, main .stat p, main .sec-head p:not(.label),
 main .pipe p, main .pipe-note, main .video-note p, main .tb-lede, main .placeholder p, main .fam p, main .fam p:last-child, main .aav-story, main .refs li { color: var(--fg); }
 main .tierbox .tb-lede.tb-lede, main .tierbox > p { color: var(--fg); }
+
+/* v18: every section has the same space above and below its content */
+:root { --sec: clamp(56px, 6vw, 92px); }
+main > section, main > section#families { padding-block: var(--sec) !important; margin-block: 0 !important; }
+main > section > :last-child, main > section > :last-child > :last-child { margin-bottom: 0; }
+main > .hero, main > .page-hero { margin-bottom: 0; }
+main > section:not([id]) { padding-block: 28px !important; }
+main > section#contact .contact { margin-top: 0; }
+main > section#contact { padding-bottom: 0 !important; }
+/* same gap between the blocks inside a section; small notes sit a little closer to what they describe */
+main > section[id] > :not(.sec-head) { margin-bottom: 0 !important; }
+main > section[id] > :not(.sec-head) + * { margin-top: 24px !important; }
+main > section[id] > :not(.sec-head) + .fine, main > section[id] > :not(.sec-head) + .ill { margin-top: 14px !important; }
+main > section[id] > .sec-head + * { margin-top: 0 !important; }
+@media (min-width: 701px) { #automation .pipe { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }

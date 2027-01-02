@@ -142,8 +142,8 @@
 
   /* ---------- carrier frequency by ancestry ---------- */
   var ANC = {
-    "Established pathogenic": { note: "Established pathogenic variants alone: admixed American participants carry them 5.8 times as often as European participants.", rows: [["Admixed American", 466], ["African", 1296], ["Other", 1202], ["European", 2712], ["All participants", 1229, 1]] },
-    "All three tiers": { note: "Adding predicted variants narrows the difference, because European and African participants gain far more alleles than admixed American participants.", rows: [["Admixed American", 360], ["African", 496], ["Other", 745], ["European", 956], ["All participants", 639, 1]] }
+    "Established pathogenic": { note: "Established pathogenic variants alone: admixed American participants carry them 5.8 times as often as European participants.", rows: [["Admixed American (Latino)", 466], ["African", 1296], ["Other", 1202], ["European", 2712], ["All participants", 1229, 1]] },
+    "All three tiers": { note: "Adding predicted variants narrows the difference, because European and African participants gain far more alleles than admixed American participants.", rows: [["Admixed American (Latino)", 360], ["African", 496], ["Other", 745], ["European", 956], ["All participants", 639, 1]] }
   };
   function ancestry(h) {
     var names = Object.keys(ANC), note = el("p", "callnote"), rows = el("div", "rows"), rs = [], visible = false;
