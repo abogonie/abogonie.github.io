@@ -1177,3 +1177,8 @@ main > section#families { padding-block: clamp(28px, 4vw, 52px); }
 .tbl { width: 0; min-width: 100%; }
 .pubcard p { overflow-wrap: anywhere; }
 @media (max-width: 640px) { .panel svg.uc { width: calc(100% + 28px) !important; margin-inline: -14px !important; } }
+
+/* v17: one color for all reading text; grey is only for small captions, chart notes and sources */
+main .prose p, main .prose p.m, main p.m, main .card p:not(.label), main .card li, main .about li, main .stat p, main .sec-head p:not(.label),
+main .pipe p, main .pipe-note, main .video-note p, main .tb-lede, main .placeholder p, main .fam p, main .fam p:last-child, main .aav-story, main .refs li { color: var(--fg); }
+main .tierbox .tb-lede.tb-lede, main .tierbox > p { color: var(--fg); }
