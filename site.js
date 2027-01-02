@@ -24,7 +24,7 @@
   var closeAll = function (except) { dds.forEach(function (d) { if (d !== except) { d.classList.remove("open"); d.querySelector(".dd-btn").setAttribute("aria-expanded", "false"); } }); };
   dds.forEach(function (d) {
     var b = d.querySelector(".dd-btn");
-    b.addEventListener("click", function (e) { e.stopPropagation(); var o = !d.classList.contains("open"); closeAll(d); d.classList.toggle("open", o); b.setAttribute("aria-expanded", o ? "true" : "false"); });
+    b.addEventListener("click", function (e) { e.stopPropagation(); if (b.dataset.href && e.detail && window.matchMedia("(hover:hover) and (min-width:701px)").matches) { location.href = b.dataset.href; return; } var o = !d.classList.contains("open"); closeAll(d); d.classList.toggle("open", o); b.setAttribute("aria-expanded", o ? "true" : "false"); });
     d.addEventListener("mouseenter", function () { if (window.matchMedia("(hover:hover) and (min-width:701px)").matches) { closeAll(d); d.classList.add("open"); b.setAttribute("aria-expanded", "true"); } });
     d.addEventListener("mouseleave", function () { if (window.matchMedia("(hover:hover) and (min-width:701px)").matches) { d.classList.remove("open"); b.setAttribute("aria-expanded", "false"); } });
   });

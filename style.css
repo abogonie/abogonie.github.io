@@ -1206,4 +1206,8 @@ main > section[id] > .sec-head + * { margin-top: 0 !important; }
   .links { width: 100%; flex-wrap: nowrap; justify-content: flex-start; gap: 22px; font-size: .9rem; padding-right: 0; }
   .links .theme { position: absolute; top: 8px; right: 0; margin: 0; }
 }
-@media (min-width: 701px) { .links .dd:last-of-type .dd-menu { left: auto; right: 0; } }
+
+/* v20: About me page */
+.hero-about { min-height: 0; }
+.hero-about .lede { max-width: 62ch; }
+.glance a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
