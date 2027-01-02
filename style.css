@@ -1211,3 +1211,4 @@ main > section[id] > .sec-head + * { margin-top: 0 !important; }
 .hero-about { min-height: 0; }
 .hero-about .lede { max-width: 62ch; }
 .glance a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+footer a { white-space: nowrap; }
