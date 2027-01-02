@@ -1197,3 +1197,13 @@ main > section[id] > :not(.sec-head) + * { margin-top: 24px !important; }
 main > section[id] > :not(.sec-head) + .fine, main > section[id] > :not(.sec-head) + .ill { margin-top: 14px !important; }
 main > section[id] > .sec-head + * { margin-top: 0 !important; }
 @media (min-width: 701px) { #automation .pipe { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+
+/* v19: five header menus stay on one line each */
+.links > a, .dd-btn { white-space: nowrap; }
+@media (min-width: 901px) and (max-width: 1180px) { .links { gap: 14px; font-size: .88rem; } }
+@media (min-width: 641px) and (max-width: 900px) {
+  .nav .wrap { position: relative; flex-wrap: wrap; row-gap: 4px; padding-block: 12px 8px; }
+  .links { width: 100%; flex-wrap: nowrap; justify-content: flex-start; gap: 22px; font-size: .9rem; padding-right: 0; }
+  .links .theme { position: absolute; top: 8px; right: 0; margin: 0; }
+}
+@media (min-width: 701px) { .links .dd:last-of-type .dd-menu { left: auto; right: 0; } }
